@@ -35,3 +35,15 @@ button, select, input { font: inherit; color: inherit; }
 .backbar { display: flex; align-items: center; gap: 8px; }
 .backbar h2 { font-size: 22px; margin: 0; }
 .back { background: none; border: 0; font-size: 34px; line-height: 1; width: 44px; height: 44px; cursor: pointer; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { margin: 0; font-size: 18px; }
+.card label { font-size: 14px; color: var(--muted); margin-top: 4px; }
+select { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 17px; width: 100%; }
+.number-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; }
+.number-row strong { font-size: 28px; font-variant-numeric: tabular-nums; }
+.warn { color: var(--amber); margin: 0; font-size: 15px; }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; }
+.btn-danger { background: var(--red); border-color: var(--red); }
+.confirm p { margin: 0 0 8px; }
+[hidden] { display: none !important; }

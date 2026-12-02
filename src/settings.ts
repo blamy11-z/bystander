@@ -6,11 +6,13 @@ export type Settings = {
   country: string | null;
 };
 
+import { detectLang } from './i18n/detect';
+
 const KEY = 'bystander.settings';
 
 function defaults(): Settings {
   const nav = typeof navigator !== 'undefined' ? navigator.language : 'en';
-  return { testMode: true, lang: nav.toLowerCase().startsWith('ru') ? 'ru' : 'en', country: null };
+  return { testMode: true, lang: detectLang(nav), country: null };
 }
 
 export function getSettings(): Settings {
