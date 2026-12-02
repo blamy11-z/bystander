@@ -8,7 +8,7 @@ export const cpr: Scenario = {
   title: { en: 'Not breathing — CPR', ru: 'Не дышит — реанимация' },
   keywords: {
     en: ['not breathing', 'cardiac arrest', 'collapsed', 'unconscious', 'cpr', 'heart attack', 'no pulse'],
-    ru: ['не дышит', 'остановка сердца', 'упал', 'без сознания', 'реанимация', 'сердце', 'нет пульса'],
+    ru: ['не дышит', 'остановка сердца', 'не отвечает', 'без сознания', 'реанимация', 'сердце', 'нет пульса'],
   },
   steps: [
     {
@@ -28,6 +28,10 @@ export const cpr: Scenario = {
       },
       say: { en: 'Look for normal breathing for up to 10 seconds. If in doubt, start CPR.', ru: 'Смотрите на дыхание до 10 секунд. Сомневаетесь — начинайте.' },
       timer: { seconds: 10, label: { en: 'Check breathing', ru: 'Проверка дыхания' } },
+    },
+    {
+      text: { en: 'Breathing normally? Do not start CPR — roll them onto their side instead.', ru: 'Дышит нормально? Реанимацию не начинайте — переверните на бок.' },
+      action: 'recovery',
     },
     {
       text: { en: 'If anyone else is here, send them to bring a defibrillator (AED).', ru: 'Если рядом кто-то есть, пошлите за дефибриллятором (АНД).' },
