@@ -140,3 +140,14 @@ select { background: var(--surface-2); border: 1px solid var(--line); border-rad
 .stat-good .stat-value { color: var(--green); }
 .stat-label { font-size: 14px; color: var(--muted); }
 .video-area { display: flex; flex-direction: column; gap: 14px; }
+
+/* Training */
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 12px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; font-size: 18px; line-height: 1.4; }
+.steps li::before { content: counter(step); width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+.countdown { font-size: 160px; font-weight: 800; text-align: center; line-height: 1; margin: 48px 0; font-variant-numeric: tabular-nums; }
+.time-left { display: flex; align-items: baseline; gap: 8px; justify-content: space-between; }
+.time-left strong { font-size: 32px; font-variant-numeric: tabular-nums; }
+.time-track { height: 4px; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
+.time-bar { display: block; height: 100%; background: var(--text); width: 0; }
+.btn-big { min-height: 64px; font-size: 20px; }

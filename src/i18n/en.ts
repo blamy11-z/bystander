@@ -85,6 +85,16 @@ export const en = {
   'video.another': 'Check another video',
   'video.failed': 'Couldn\'t read this video. Try an MP4 or MOV file.',
   'pose.failed': 'Hand tracking couldn\'t start on this device.',
+  'training.title': 'Practice CPR',
+  'training.lead': 'One minute of practice teaches your hands the rhythm. Bystander measures it for you.',
+  'training.step1': 'Kneel next to a firm pillow or cushion. Never practise on a person.',
+  'training.step2': 'Lean the phone 1–2 m away, so your arms and shoulders are in view.',
+  'training.step3': 'Heel of one hand on the pillow, other hand on top, arms straight.',
+  'training.step4': 'Push hard and fast to the clicks for 60 seconds.',
+  'training.start': 'Start',
+  'training.again': 'Again',
+  'training.home': 'Home',
+  'training.left': 'left',
   'testMode.banner': 'TEST MODE — calls are disabled',
 } as const;
 

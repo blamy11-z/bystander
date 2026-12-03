@@ -7,6 +7,7 @@ import { cprScreen } from './ui/screens/cpr';
 import { emergencyScreen } from './ui/screens/emergency';
 import { homeScreen } from './ui/screens/home';
 import { settingsScreen } from './ui/screens/settings';
+import { trainingScreen } from './ui/screens/training';
 import { videoScreen } from './ui/screens/video';
 
 document.documentElement.lang = getSettings().lang;
@@ -16,7 +17,8 @@ register('settings', settingsScreen);
 register('emergency', emergencyScreen);
 register('cpr', cprScreen);
 register('video', videoScreen);
-for (const id of ['training', 'install'] as const) {
+register('training', trainingScreen);
+for (const id of ['install'] as const) {
   register(id, () => ({ el: h('main', { class: 'screen' }, h('p', {}, id)) }));
 }
 
