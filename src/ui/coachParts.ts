@@ -50,7 +50,7 @@ export function createStage(mirror: boolean): { el: HTMLElement; video: HTMLVide
 
 /** Big rate number with a 60–160 scale and the 100–120 target zone. */
 export function createRatePanel(lang: Lang): { el: HTMLElement; update: (rate: number | null, fb: Feedback) => void } {
-  const value = h('span', { class: 'rate-value', 'data-testid': 'rate' }, '—');
+  const value = h('span', { class: 'rate-value empty', 'data-testid': 'rate' }, '—');
   const marker = h('span', { class: 'band-marker' });
   const hint = h('p', { class: 'rate-hint', 'data-testid': 'hint', role: 'status' }, t('coach.hint.none', lang));
   const pct = (v: number) => `${((v - BAND_MIN) / (BAND_MAX - BAND_MIN)) * 100}%`;
@@ -70,6 +70,7 @@ export function createRatePanel(lang: Lang): { el: HTMLElement; update: (rate: n
   };
   const update = (rate: number | null, fb: Feedback): void => {
     value.textContent = rate === null ? '—' : String(Math.round(rate));
+    value.classList.toggle('empty', rate === null);
     el.dataset.state = fb;
     if (rate === null) marker.style.opacity = '0';
     else {

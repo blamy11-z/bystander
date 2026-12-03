@@ -210,3 +210,4 @@ select { background: var(--surface-2); border: 1px solid var(--line); border-rad
 .training .btn-big { width: 100%; margin-top: 8px; }
 .training .lead { margin-bottom: 4px; }
 .source { margin-top: 4px; }
+.rate-value.empty { color: #3a3a40; }

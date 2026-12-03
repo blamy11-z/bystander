@@ -26,10 +26,12 @@ test('rescue breaths can be switched on for 30:2', async ({ page }) => {
 });
 
 test('checking a recorded video gives the same rate within ±8/min', async ({ page }) => {
-  test.setTimeout(150_000);
+  // Pose detection runs on the CPU (WASM) in headless Chromium, ~0.1–0.2 s per frame while the
+  // camera tests run in parallel; on a phone the GPU delegate is several times faster.
+  test.setTimeout(300_000);
   await page.goto('./#/video');
   await page.getByTestId('video-input').setInputFiles(resolve('e2e/fixtures/cpr.webm'));
-  await expect(page.getByTestId('summary')).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByTestId('summary')).toBeVisible({ timeout: 270_000 });
   const avg = Number(await page.getByTestId('avg-rate').textContent());
   expect(avg).toBeGreaterThanOrEqual(REF - 8);
   expect(avg).toBeLessThanOrEqual(REF + 8);
