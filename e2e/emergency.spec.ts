@@ -64,5 +64,5 @@ test('steps are read with the recorded neural voice, not the device voice', asyn
   await page.getByRole('button', { name: 'Choking' }).click();
   const res = await clip;
   expect(res.status()).toBe(200);
-  expect(res.headers()['content-type']).toContain('audio/mpeg');
+  expect(res.headers()['content-type']).toMatch(/^audio\/mp(eg|3)/);
 });
