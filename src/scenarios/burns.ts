@@ -20,7 +20,11 @@ export const burns: Scenario = {
         en: 'Cool the burn under cool running water for 20 minutes (at least 10). No ice.',
         ru: 'Охлаждайте ожог под прохладной проточной водой 20 минут (минимум 10). Без льда.',
       },
-      timer: { seconds: 1200, label: { en: 'Cooling', ru: 'Охлаждение' } },
+      timer: {
+        seconds: 1200,
+        label: { en: 'Cooling', ru: 'Охлаждение' },
+        done: { en: 'Twenty minutes of cooling done.', ru: 'Двадцать минут охлаждения прошли.' },
+      },
     },
     {
       text: { en: 'Take off rings, watches and clothing near the burn — unless stuck to the skin.', ru: 'Снимите кольца, часы и одежду рядом с ожогом — если не прилипли к коже.' },

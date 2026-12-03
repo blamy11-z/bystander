@@ -10,3 +10,8 @@ export { detectLang } from './detect';
 export function t(key: Key, lang: Lang = getSettings().lang): string {
   return dicts[lang][key] ?? en[key];
 }
+
+/** t() with {placeholders} filled in. */
+export function tf(key: Key, vars: Record<string, string | number>, lang?: Lang): string {
+  return t(key, lang).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
+}

@@ -27,7 +27,11 @@ export const cpr: Scenario = {
         ru: 'Запрокиньте голову, поднимите подбородок и до 10 секунд смотрите, дышит ли человек нормально. Редкие хрипы и всхлипы — это НЕ дыхание. Сомневаетесь — начинайте реанимацию.',
       },
       say: { en: 'Look for normal breathing for up to 10 seconds. If in doubt, start CPR.', ru: 'Смотрите на дыхание до 10 секунд. Сомневаетесь — начинайте.' },
-      timer: { seconds: 10, label: { en: 'Check breathing', ru: 'Проверка дыхания' } },
+      timer: {
+        seconds: 10,
+        label: { en: 'Check breathing', ru: 'Проверка дыхания' },
+        done: { en: 'Ten seconds. Not breathing normally? Start CPR.', ru: 'Десять секунд. Не дышит нормально? Начинайте реанимацию.' },
+      },
     },
     {
       text: { en: 'Breathing normally? Do not start CPR — roll them onto their side instead.', ru: 'Дышит нормально? Реанимацию не начинайте — переверните на бок.' },

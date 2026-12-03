@@ -31,7 +31,11 @@ export const anaphylaxis: Scenario = {
     },
     {
       text: { en: 'No better after 5 minutes? Give a second dose if there is one.', ru: 'Через 5 минут не лучше? Введите вторую дозу, если она есть.' },
-      timer: { seconds: 300, label: { en: 'Since first dose', ru: 'После первой дозы' } },
+      timer: {
+        seconds: 300,
+        label: { en: 'Since first dose', ru: 'После первой дозы' },
+        done: { en: 'Five minutes since the first dose. No better? Give the second dose.', ru: 'Пять минут после первой дозы. Не лучше? Введите вторую.' },
+      },
     },
     {
       text: { en: 'If they become unresponsive and are not breathing normally, start CPR.', ru: 'Если потеряет сознание и не дышит нормально — начинайте реанимацию.' },

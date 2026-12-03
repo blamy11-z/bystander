@@ -27,7 +27,11 @@ export const seizure: Scenario = {
         ru: 'Засеките время. Если дольше 5 минут, это первый приступ, человек травмирован или вы сомневаетесь — звоните в скорую.',
       },
       say: { en: 'I am timing the seizure. If it lasts more than 5 minutes, call for help.', ru: 'Засекаю время. Если дольше 5 минут — звоните в скорую.' },
-      timer: { seconds: 300, label: { en: 'Seizure time', ru: 'Длительность приступа' } },
+      timer: {
+        seconds: 300,
+        label: { en: 'Seizure time', ru: 'Длительность приступа' },
+        done: { en: 'Five minutes. If the seizure has not stopped, call the emergency number now.', ru: 'Пять минут. Если судороги не прекратились — звоните в скорую сейчас.' },
+      },
       action: 'call',
     },
     {

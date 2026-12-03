@@ -8,7 +8,8 @@ export type Step = {
   text: L;
   /** Shorter wording for speech; falls back to `text`. */
   say?: L;
-  timer?: { seconds: number; label: L };
+  /** Countdown; `done` is spoken when it ends (default: "Time is up"). */
+  timer?: { seconds: number; label: L; done?: L };
   /** call → show the call button; cpr → open the CPR coach; recovery → open the recovery-position guide. */
   action?: 'call' | 'cpr' | 'recovery';
 };
