@@ -7,6 +7,7 @@ import { canListen, listen, speak, stopSpeaking } from '../../voice/speech';
 import { createCallButton } from '../callButton';
 import { backBar, testModeBanner } from '../chrome';
 import { h } from '../dom';
+import { icon } from '../icons';
 import { navigate, type Screen } from '../router';
 import { createTimer } from '../timer';
 
@@ -62,7 +63,10 @@ function scenarioView(s: Scenario, lang: Lang, pulseCall: () => void): { el: HTM
     if (step.action === 'call') pulseCall();
 
     body.replaceChildren(...[
-      h('p', { class: 'step-counter', 'data-testid': 'step-counter' }, tf('emergency.step', { n: index + 1, total: s.steps.length }, lang)),
+      h('div', { class: 'step-head' },
+        h('p', { class: 'step-counter', 'data-testid': 'step-counter' }, tf('emergency.step', { n: index + 1, total: s.steps.length }, lang)),
+        h('span', { class: 'dots', 'aria-hidden': 'true' }, ...s.steps.map((_, i) => h('span', { class: `dot${i < index ? ' done' : i === index ? ' now' : ''}` }))),
+      ),
       h('p', { class: 'step-text', 'data-testid': 'step-text', 'aria-live': 'assertive' }, step.text[lang]),
       timer?.el,
       actionBtn,
@@ -105,7 +109,7 @@ function scenarioView(s: Scenario, lang: Lang, pulseCall: () => void): { el: HTM
   const el = h('section', { class: 'scenario' },
     h('h2', { class: 'big-heading' }, s.title[lang]),
     body,
-    h('p', { class: 'muted voice-hint' }, t('emergency.voiceHint', lang)),
+    canListen() ? h('p', { class: 'muted voice-hint' }, icon('mic'), t('emergency.voiceHint', lang)) : null,
     h('p', { class: 'source' }, `${t('emergency.source', lang)}: `,
       h('a', { href: s.source.url, target: '_blank', rel: 'noopener' }, s.source.name)),
   );
@@ -128,8 +132,8 @@ export const emergencyScreen: Screen = (params) => {
   const scenario = isScenarioId(id) ? SCENARIOS[id] : null;
   const view = scenario ? scenarioView(scenario, lang, pulseCall) : null;
 
-  const status = h('p', { class: 'voice-status', 'data-testid': 'voice-status', role: 'status' },
-    canListen() ? t('emergency.listening', lang) : t('emergency.noVoice', lang));
+  const statusText = h('span', { 'data-testid': 'voice-status' }, canListen() ? t('emergency.listening', lang) : t('emergency.noVoice', lang));
+  const status = h('p', { class: `voice-status${canListen() ? ' live' : ''}`, role: 'status' }, icon(canListen() ? 'mic' : 'micOff'), statusText);
 
   const stopListening = listen((text) => {
     const cmd = matchCommand(text, lang);
@@ -138,7 +142,11 @@ export const emergencyScreen: Screen = (params) => {
     if (cmd && view) { view.command(cmd); return; }
     const match = matchScenario(text, lang);
     if (match && match !== scenario?.id) navigate('emergency', match);
-  }, lang, () => { status.textContent = t('emergency.noVoice', lang); });
+  }, lang, () => {
+    statusText.textContent = t('emergency.noVoice', lang);
+    status.classList.remove('live');
+    status.querySelector('svg')?.replaceWith(icon('micOff'));
+  });
 
   const release = keepAwake();
   const el = h('main', { class: 'screen screen-emergency' },

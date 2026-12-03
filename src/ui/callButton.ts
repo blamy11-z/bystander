@@ -1,6 +1,7 @@
 import { tf } from '../i18n';
 import type { Lang } from '../settings';
 import { h } from './dom';
+import { icon } from './icons';
 
 export const HOLD_MS = 2000;
 
@@ -22,7 +23,7 @@ export function createCallButton(
   const note = h('p', { class: 'call-note', 'data-testid': 'call-note', role: 'status', 'aria-live': 'polite' });
   const btn = h('button', { class: 'btn-call', type: 'button', 'data-testid': 'call-button', 'aria-label': label },
     h('span', { class: 'call-fill', 'aria-hidden': 'true' }),
-    h('span', { class: 'call-icon', 'aria-hidden': 'true' }, '✆'),
+    icon('phone', 'icon call-icon'),
     h('span', { class: 'call-label' }, label),
   );
 

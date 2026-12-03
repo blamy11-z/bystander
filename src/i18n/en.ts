@@ -35,7 +35,7 @@ export const en = {
   'emergency.openRecovery': 'Show the recovery position',
   'emergency.other': 'Choose another emergency',
   'emergency.source': 'Source',
-  'emergency.voiceHint': 'Say "next", "repeat" or "back".',
+  'emergency.voiceHint': 'Say “next”, “repeat” or “back”.',
   'call.hold': 'Hold to call {n}',
   'call.holdHint': 'Keep holding for 2 seconds to call {n}.',
   'call.demo': 'Demo: this would call {n}. Test mode is on, so nothing was dialled.',
@@ -112,7 +112,11 @@ export const en = {
   'install.desktop': 'Computer',
   'install.desktop1': 'In Chrome or Edge, click the install icon at the right end of the address bar.',
   'install.storage': 'Nothing you do in Bystander leaves your device: no account, no tracking, video is analysed on the phone.',
-  'testMode.banner': 'TEST MODE — calls are disabled',
+  'home.practiceSub': 'One minute — your camera counts the rhythm',
+  'home.videoSub': 'Rhythm from a recording',
+  'home.installSub': 'Works without internet',
+  'coach.beat': 'Count',
+  'testMode.banner': 'Test mode · calls are off',
 } as const;
 
 export type Key = keyof typeof en;

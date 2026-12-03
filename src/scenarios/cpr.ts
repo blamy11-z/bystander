@@ -15,7 +15,7 @@ export const cpr: Scenario = {
       text: { en: 'Make sure it is safe to approach: traffic, fire, electricity, water.', ru: 'Убедитесь, что подходить безопасно: дорога, огонь, ток, вода.' },
     },
     {
-      text: { en: 'Tap their shoulders and shout loudly: "Are you OK?"', ru: 'Потрясите за плечи и громко спросите: «Вы меня слышите?»' },
+      text: { en: 'Tap their shoulders and shout loudly: “Are you OK?”', ru: 'Потрясите за плечи и громко спросите: «Вы меня слышите?»' },
     },
     {
       text: { en: 'No response? Call the emergency number now and put the phone on speaker.', ru: 'Не отвечает? Звоните в скорую сейчас и включите громкую связь.' },

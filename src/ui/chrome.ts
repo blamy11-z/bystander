@@ -1,16 +1,18 @@
 import { t } from '../i18n';
 import { getSettings } from '../settings';
 import { h } from './dom';
+import { icon } from './icons';
 import { navigate } from './router';
 
+/** Always visible while calls are disabled; tapping it opens Settings. */
 export function testModeBanner(): HTMLElement | null {
   if (!getSettings().testMode) return null;
-  return h('div', { class: 'test-banner', 'data-testid': 'test-mode-banner', role: 'status' }, t('testMode.banner'));
+  return h('button', { class: 'test-banner', type: 'button', 'data-testid': 'test-mode-banner', onclick: () => navigate('settings') },
+    h('span', { class: 'test-dot', 'aria-hidden': 'true' }), t('testMode.banner'));
 }
 
 export function backBar(title: string): HTMLElement {
-  return h('div', { class: 'backbar' },
-    h('button', { class: 'back', type: 'button', 'aria-label': 'Back', onclick: () => navigate('home') }, '‹'),
-    h('h2', {}, title),
-  );
+  const back = h('button', { class: 'back', type: 'button', 'aria-label': 'Back', onclick: () => navigate('home') });
+  back.append(icon('back'));
+  return h('div', { class: 'backbar' }, back, h('h2', {}, title));
 }

@@ -10,7 +10,7 @@ export const choking: Scenario = {
   },
   steps: [
     {
-      text: { en: 'Ask: "Are you choking?" If they can cough, tell them to keep coughing.', ru: 'Спросите: «Вы подавились?» Если человек может кашлять — пусть кашляет.' },
+      text: { en: 'Ask: “Are you choking?” If they can cough, tell them to keep coughing.', ru: 'Спросите: «Вы подавились?» Если человек может кашлять — пусть кашляет.' },
     },
     {
       text: {

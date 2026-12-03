@@ -83,7 +83,7 @@ export function createCoach(lang: Lang): Coach {
     h('div', { class: 'stage-wrap' }, stage.el, status),
     panel.el,
     h('div', { class: 'coach-counts' },
-      h('div', { class: 'beat-box' }, beat, beatTotal),
+      h('div', { class: 'beat-box' }, h('div', { class: 'beat-line' }, beat, beatTotal), h('span', { class: 'count-label' }, t('coach.beat', lang))),
       h('div', { class: 'count-box' }, compressions, h('span', { class: 'count-label' }, t('coach.compressions', lang))),
     ),
     breathNote,

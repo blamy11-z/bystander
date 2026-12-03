@@ -114,5 +114,9 @@ export const ru: Record<Key, string> = {
   'install.desktop': 'Компьютер',
   'install.desktop1': 'В Chrome или Edge нажмите значок установки справа в адресной строке.',
   'install.storage': 'Ничего из Bystander не покидает устройство: без аккаунта, без слежки, видео анализируется на телефоне.',
-  'testMode.banner': 'ТЕСТОВЫЙ РЕЖИМ — звонки отключены',
+  'home.practiceSub': 'Одна минута — камера считает ритм',
+  'home.videoSub': 'Ритм по записи',
+  'home.installSub': 'Работает без интернета',
+  'coach.beat': 'Счёт',
+  'testMode.banner': 'Тестовый режим · звонки выключены',
 };
