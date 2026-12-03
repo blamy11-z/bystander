@@ -151,3 +151,10 @@ select { background: var(--surface-2); border: 1px solid var(--line); border-rad
 .time-track { height: 4px; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
 .time-bar { display: block; height: 100%; background: var(--text); width: 0; }
 .btn-big { min-height: 64px; font-size: 20px; }
+
+/* Install */
+.platform { display: flex; flex-direction: column; gap: 10px; }
+.platform h3 { margin: 0; font-size: 20px; }
+.platform.current { order: -1; }
+.install-list { display: flex; flex-direction: column; gap: 18px; }
+.ok-note { margin: 0; color: var(--green); font-size: 17px; font-weight: 600; }

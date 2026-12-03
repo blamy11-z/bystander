@@ -1,0 +1,25 @@
+import { expect, test } from '@playwright/test';
+
+test('after one visit the whole app works offline, including the camera coach', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  await page.goto('./');
+  await page.evaluate(async () => {
+    const reg = await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
+    }
+    return reg.active?.state;
+  });
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole('button', { name: /Emergency/ })).toBeVisible();
+
+  await page.goto('./#/emergency/choking');
+  await expect(page.getByTestId('step-text')).toContainText('Are you choking?');
+
+  await page.goto('./#/cpr');
+  await expect(async () => {
+    const v = Number(await page.getByTestId('rate').textContent());
+    expect(v).toBeGreaterThan(80);
+  }).toPass({ timeout: 60_000, intervals: [500] });
+});
