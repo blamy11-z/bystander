@@ -1,9 +1,11 @@
 export type Feedback = 'faster' | 'slower' | 'good' | 'no-hands' | 'none';
 
-const ALPHA = 0.35;            // EMA smoothing of the raw wrist position
+// EMA smoothing of the raw position: α = 0.35 per frame at 30 fps, expressed as a time
+// constant so a slower phone or a 20 Hz video scan is smoothed the same amount per second.
+const TAU_MS = -(1000 / 30) / Math.log(1 - 0.35);
 const DETREND_MS = 1500;       // moving average removed to cancel slow drift (camera, body sway)
 const RANGE_MS = 3000;         // window for the hysteresis threshold
-const THRESHOLD = 0.25;        // fraction of the recent peak-to-peak range
+const THRESHOLD = 0.25;        // hysteresis band width as a fraction of the recent peak-to-peak range
 const MIN_RANGE = 0.01;        // below this the hands are resting, not compressing (normalised units)
 const MIN_INTERVAL_MS = 300;   // > 200/min is not a compression
 const MAX_INTERVAL_MS = 1500;  // < 40/min is a pause (e.g. rescue breaths), not a rate
@@ -22,6 +24,7 @@ type Sample = { t: number; v: number };
  */
 export class RateCounter {
   private ema: number | null = null;
+  private lastT: number | null = null;
   private smooth: Sample[] = [];
   private detrended: Sample[] = [];
   private armed = false;
@@ -75,7 +78,10 @@ export class RateCounter {
   }
 
   private track(t: number, y: number): void {
-    this.ema = this.ema === null ? y : this.ema + ALPHA * (y - this.ema);
+    const dt = this.lastT === null ? 1000 / 30 : Math.max(1, t - this.lastT);
+    this.lastT = t;
+    const alpha = 1 - Math.exp(-dt / TAU_MS);
+    this.ema = this.ema === null ? y : this.ema + alpha * (y - this.ema);
     this.smooth.push({ t, v: this.ema });
     while (this.smooth.length && this.smooth[0].t < t - DETREND_MS) this.smooth.shift();
     const mean = this.smooth.reduce((s, p) => s + p.v, 0) / this.smooth.length;
@@ -91,7 +97,7 @@ export class RateCounter {
     this.prev = { t, v: d };
     if (range < MIN_RANGE) { this.armed = false; return; }
 
-    const h = THRESHOLD * range;
+    const h = (THRESHOLD * range) / 2;
     if (d < -h) this.armed = true;
     else if (this.armed && d > h) {
       this.armed = false;
