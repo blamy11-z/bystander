@@ -27,8 +27,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Everything, including the pose model and its WASM runtime, so the coach works offline.
-        globPatterns: ['**/*.{js,css,html,wasm,task,png,svg,webmanifest,webm,mp4}'],
+        // Everything, including the pose model, its WASM runtime and the recorded voice, so it all works offline.
+        globPatterns: ['**/*.{js,css,html,wasm,task,png,svg,webmanifest,webm,mp4,mp3}'],
         maximumFileSizeToCacheInBytes: 20_000_000,
         navigateFallback: '/bystander/index.html',
         cleanupOutdatedCaches: true,

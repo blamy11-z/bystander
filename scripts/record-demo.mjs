@@ -120,7 +120,7 @@ await ctx.addInitScript(() => {
   const oscStart = OscillatorNode.prototype.start;
   OscillatorNode.prototype.start = function (when = 0) {
     const late = Math.max(0, when - this.context.currentTime) * 1000;
-    window.__tick(Date.now() + late, this.frequency.value > 1200);
+    window.__tick(Date.now() + late, this.frequency.value > 1000);
     return oscStart.call(this, when);
   };
 });

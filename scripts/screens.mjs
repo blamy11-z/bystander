@@ -6,7 +6,7 @@ const out = process.argv[2] ?? 'media/screens';
 const lang = process.argv[3] ?? 'en';
 const browser = await chromium.launch({
   channel: 'chromium',
-  args: ['--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${resolve('e2e/fixtures/cpr.mjpeg')}`],
+  args: ['--mute-audio', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${resolve('e2e/fixtures/cpr.mjpeg')}`],
 });
 const ctx = await browser.newContext({
   viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,

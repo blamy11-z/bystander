@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 
 test('language can be switched to Russian', async ({ page }) => {
   await page.goto('./#/settings');

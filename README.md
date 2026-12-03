@@ -35,14 +35,14 @@ ago, and they may not know the number to call abroad. Bystander is built for tha
 
 | | |
 |---|---|
-| **Voice, hands-free** | Say what happened ("he's not breathing", "she's choking"). Each step is read aloud. Say "next", "repeat" or "back". English and Russian. |
+| **Voice, hands-free** | Say what happened ("he's not breathing", "she's choking"). Each step is read aloud in a natural recorded voice that works offline, and plays even with the phone on silent (iOS 16.4+). Say "next", "repeat" or "back". English and Russian. |
 | **Nine emergencies** | CPR, choking, severe bleeding, recovery position, stroke (FAST), anaphylaxis, seizure, burns, opioid overdose. Step text follows the ERC and IFRC 2025 guidelines and links to its source. |
 | **Camera CPR coach** | On-device pose detection follows your arms, measures the compression rate live, and tells you to push faster or slower. A metronome clicks at 110/min. |
 | **Practice mode** | One minute on a pillow. You get your average rate, the time spent in the 100–120 range, and your longest pause. |
 | **Check a video** | Load a recording of your practice. It is analysed on the phone and never uploaded. |
 | **The right number** | Emergency numbers for 200+ countries and territories, detected from language and time zone, and changeable in Settings. |
 | **Safe to explore** | **Test mode is on by default**: the call button can never dial. Even with real calls on, you must *hold* the button for 2 seconds, so a stray tap never calls. |
-| **Works offline** | It is installable as an app (PWA). The pose model and its runtime are cached, so the coach works in airplane mode. |
+| **Works offline** | It is installable as an app (PWA). The pose model, its runtime and the voice recordings are cached, so everything works in airplane mode. |
 
 ## How the CPR coach works
 
@@ -117,8 +117,10 @@ Wake Lock API, and has no UI framework.
 
 ### Tests
 
-- **101 unit tests** cover:
+- **122 unit tests** cover:
   - intent matching in two languages;
+  - the recorded voice: a recording for every phrase, playback, cut-off and fallback;
+  - choosing the best device voice when no recording fits;
   - the rate counter (frame-rate, noise and tempo sweeps);
   - session scoring;
   - the metronome's drift;
@@ -126,14 +128,14 @@ Wake Lock API, and has no UI framework.
   - the screen wake lock;
   - emergency numbers;
   - i18n completeness.
-- **21 end-to-end tests** run on a Pixel 7 profile, plus a Chromium camera project fed with a
+- **22 end-to-end tests** run on a Pixel 7 profile, plus a Chromium camera project fed with a
   real CPR video as the webcam. They cover:
   - every screen;
   - voice-less fallback;
   - the test-mode guard;
   - live coaching (97 ± 8);
   - a full 60-second practice;
-  - offline reload with the camera coach;
+  - offline reload with the camera coach and the recorded voice;
   - the install manifest.
 
 ## Project layout
@@ -141,12 +143,12 @@ Wake Lock API, and has no UI framework.
 ```
 src/
   scenarios/   nine step-by-step protocols (en/ru) with source links
-  voice/       speech output, recognition, intent matching
+  voice/       recorded voice + speech fallback, recognition, intent matching
   cpr/         pose → signal → rate counter, scoring, metronome, video analysis
   emergency/   numbers for 200+ regions, country detection
   ui/          screens, call button, timer, coach
 e2e/           Playwright specs and the CC-licensed camera fixture
-scripts/       asset copy, icons, screenshots, demo recording (record-demo.mjs → make-demo.py)
+scripts/       asset copy, icons, voice recordings (make-voice.py), screenshots, demo (record-demo.mjs → make-demo.py)
 ```
 
 ## Third-party material
@@ -155,13 +157,15 @@ scripts/       asset copy, icons, screenshots, demo recording (record-demo.mjs �
   oživljanje" by Migimigi, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), via
   Wikimedia Commons. It is cut, scaled and looped; see [e2e/fixtures/CREDITS.md](e2e/fixtures/CREDITS.md).
 - **MediaPipe Tasks Vision** and the **Pose Landmarker lite** model: Apache License 2.0, Google.
+- **Voice recordings** (`public/voice`): Microsoft Edge neural text-to-speech, voices Ava (English)
+  and Svetlana (Russian), generated from the app's own text by `scripts/make-voice.py`.
 - **Emergency number table**: compiled from Wikipedia's "List of emergency telephone numbers"
   (CC BY-SA 4.0).
 
 ## Use of AI
 
 This project was built with help from an AI coding assistant (Claude). It helped write code,
-tests and documentation. The narration in the demo video is a synthesized voice. Every medical
+tests and documentation. The app's voice and the narration in the demo video are synthesized (neural text-to-speech). Every medical
 step was checked by hand against the guidelines above, and every feature is covered by the
 automated tests.
 

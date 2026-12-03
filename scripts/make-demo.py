@@ -371,17 +371,33 @@ for idx, e in enumerate(events):
             continue  # a step skipped by a quick tap: a half-word would sound broken
         place(other, clip_until(e, stop), s, 0.8)
 
-tick = np.sin(2 * np.pi * np.arange(int(0.06 * SR)) / SR * 1000)
-tick_env = np.exp(-np.arange(len(tick)) / (0.012 * SR))
+def make_tick(accent):
+    """The same woodblock "tok" as src/audio.ts: a sine falling in pitch plus a noise tap."""
+    n = int(0.08 * SR)
+    t = np.arange(n) / SR
+    f0, f1 = (1150, 640) if accent else (900, 500)
+    freq = np.where(t < 0.03, f0 * (f1 / f0) ** (t / 0.03), f1)
+    body = np.sin(2 * np.pi * np.cumsum(freq) / SR)
+    env = np.minimum(t / 0.002, 1) * np.exp(-np.maximum(t - 0.002, 0) / 0.012)
+    rng = np.random.default_rng(1)
+    k = int(0.012 * SR)
+    tap = np.zeros(n)
+    tap[:k] = rng.uniform(-1, 1, k) * (1 - np.arange(k) / k)
+    spec = np.fft.rfft(tap)
+    fr = np.fft.rfftfreq(n, 1 / SR)
+    spec *= 1 / (1 + ((fr - 2400) / 2000) ** 2)
+    tap = np.fft.irfft(spec, n)
+    return (body * env + tap * 0.35).astype(np.float32)
+
+
+ticks = {False: make_tick(False), True: make_tick(True)}
 for e in events:
     if e['type'] != 'tick':
         continue
     s = to_out(e['t'])
     if s is None:
         continue
-    f = 1600 if e['accent'] else 1000
-    wave = np.sign(np.sin(2 * np.pi * np.arange(len(tick)) / SR * f)) * 0.5 + np.sin(2 * np.pi * np.arange(len(tick)) / SR * f) * 0.5
-    place(other, (wave * tick_env).astype(np.float32), s, 0.16)
+    place(other, ticks[bool(e['accent'])], s, 0.14)
 
 # Duck everything under the narrator.
 def smooth(x, win):

@@ -10,7 +10,8 @@ export default defineConfig({
   use: { actionTimeout: 10_000, baseURL: 'http://localhost:4173/bystander/', locale: 'en-US' },
   webServer: { command: 'npm run build && npx vite preview --port 4173 --strictPort', port: 4173, reuseExistingServer: !process.env.CI, timeout: 180_000 },
   projects: [
-    { name: 'mobile-chrome', testIgnore: /camera\.spec\.ts/, use: { ...devices['Pixel 7'] } },
+    // --mute-audio: the app speaks and ticks during tests; keep the speakers of the machine quiet.
+    { name: 'mobile-chrome', testIgnore: /camera\.spec\.ts/, use: { ...devices['Pixel 7'], launchOptions: { args: ['--mute-audio'] } } },
     {
       // A real camera pipeline: Chrome's fake device plays a CC-licensed CPR clip.
       name: 'camera',
@@ -20,7 +21,7 @@ export default defineConfig({
         // Fake capture devices need full Chromium (the headless shell has no media capture).
         channel: 'chromium',
         permissions: ['camera'],
-        launchOptions: { args: ['--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${fakeCamera}`] },
+        launchOptions: { args: ['--mute-audio', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${fakeCamera}`] },
       },
     },
   ],

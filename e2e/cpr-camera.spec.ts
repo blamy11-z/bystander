@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 
 // Reference: 97/min, measured independently of MediaPipe (see e2e/fixtures/CREDITS.md).
 const REF = 97;

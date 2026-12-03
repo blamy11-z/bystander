@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 
 test('install screen explains iPhone, Android and computer, with the current platform first', async ({ page }) => {
   await page.goto('./#/install');

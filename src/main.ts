@@ -1,5 +1,5 @@
 import './styles.css';
-import { unlockAudio } from './audio';
+import { unlockAudioOnGesture } from './audio';
 import { getSettings } from './settings';
 import { register, startRouter } from './ui/router';
 import { cprScreen } from './ui/screens/cpr';
@@ -21,7 +21,7 @@ register('training', trainingScreen);
 register('install', installScreen);
 listenForInstallPrompt();
 
-// iOS only allows audio to start inside a user gesture: unlock it on the first touch.
-for (const ev of ['pointerdown', 'keydown'] as const) window.addEventListener(ev, unlockAudio, { once: true, capture: true });
+// iOS only allows audio to start inside a user gesture: unlock it on the first touches.
+unlockAudioOnGesture();
 
 startRouter();

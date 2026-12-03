@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 
 test('home shows test-mode banner and the four main actions', async ({ page }) => {
   await page.goto('./');

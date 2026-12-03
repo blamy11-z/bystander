@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './test';
 
 async function withoutVoice(page: Page): Promise<void> {
   await page.addInitScript(() => {
@@ -56,4 +56,13 @@ test('a step with a timer shows a running countdown', async ({ page }) => {
 test('an unknown scenario id falls back to the choice screen', async ({ page }) => {
   await page.goto('./#/emergency/nonsense');
   await expect(page.getByRole('heading', { name: 'What happened?' })).toBeVisible();
+});
+
+test('steps are read with the recorded neural voice, not the device voice', async ({ page }) => {
+  await page.goto('./#/emergency');
+  const clip = page.waitForResponse((r) => /\/voice\/[0-9a-f]{8}\.mp3$/.test(r.url()));
+  await page.getByRole('button', { name: 'Choking' }).click();
+  const res = await clip;
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('audio/mpeg');
 });

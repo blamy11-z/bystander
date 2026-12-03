@@ -27,6 +27,17 @@ describe('speak', () => {
     expect((synth.speak.mock.calls[1][0] as { text: string; lang: string })).toMatchObject({ text: 'two', lang: 'en-US' });
   });
 
+  it('speaks with the best installed voice, not the first one listed', () => {
+    const synth = fakeSynth();
+    const voices = [
+      { name: 'Albert', lang: 'en-US', localService: true, default: false },
+      { name: 'Samantha', lang: 'en-US', localService: true, default: true },
+    ];
+    (synth as { getVoices: () => unknown[] }).getVoices = () => voices;
+    speak('hello', 'en');
+    expect((synth.speak.mock.calls[0][0] as { voice: { name: string } }).voice.name).toBe('Samantha');
+  });
+
   it('does nothing when speech synthesis is missing', () => {
     expect(() => speak('hello', 'ru')).not.toThrow();
   });

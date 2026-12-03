@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 
 test('after one visit the whole app works offline, including the camera coach', async ({ page, context }) => {
   test.setTimeout(120_000);
@@ -14,8 +14,11 @@ test('after one visit the whole app works offline, including the camera coach', 
   await page.reload();
   await expect(page.getByRole('button', { name: /Emergency/ })).toBeVisible();
 
-  await page.goto('./#/emergency/choking');
+  await page.goto('./#/emergency');
+  const clip = page.waitForResponse((r) => /\/voice\/[0-9a-f]{8}\.mp3$/.test(r.url()));
+  await page.getByRole('button', { name: 'Choking' }).click();
   await expect(page.getByTestId('step-text')).toContainText('Are you choking?');
+  expect((await clip).ok(), 'the recorded voice is served offline').toBe(true);
 
   await page.goto('./#/cpr');
   await expect(async () => {
