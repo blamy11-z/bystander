@@ -6,12 +6,14 @@ import { createCoach, type Coach } from '../coach';
 import { createSummary } from '../coachParts';
 import { h } from '../dom';
 import { navigate, type Screen } from '../router';
+import { keepAwake } from '../wakeLock';
 
 const PRACTICE_S = 60;
 
 /** One-minute practice on a pillow. There is deliberately no call button here. */
 export const trainingScreen: Screen = () => {
   const { lang } = getSettings();
+  const release = keepAwake();
   const body = h('div', { class: 'training' });
   let coach: Coach | null = null;
   let timers: ReturnType<typeof setTimeout>[] = [];
@@ -77,5 +79,5 @@ export const trainingScreen: Screen = () => {
 
   showIntro();
   const el = h('main', { class: 'screen' }, backBar(t('training.title', lang)), body);
-  return { el, dispose: () => { clearTimers(); coach?.dispose(); } };
+  return { el, dispose: () => { clearTimers(); coach?.dispose(); release(); } };
 };

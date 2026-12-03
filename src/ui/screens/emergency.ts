@@ -10,17 +10,7 @@ import { h } from '../dom';
 import { icon } from '../icons';
 import { navigate, type Screen } from '../router';
 import { createTimer } from '../timer';
-
-type WakeLock = { release(): Promise<void> };
-
-/** Keeps the screen on while someone is following the steps; silently skipped where unsupported. */
-function keepAwake(): () => void {
-  let lock: WakeLock | null = null;
-  let released = false;
-  const nav = navigator as unknown as { wakeLock?: { request(type: 'screen'): Promise<WakeLock> } };
-  nav.wakeLock?.request('screen').then((l) => { if (released) void l.release(); else lock = l; }).catch(() => {});
-  return () => { released = true; void lock?.release().catch(() => {}); };
-}
+import { keepAwake } from '../wakeLock';
 
 function isScenarioId(v: string | undefined): v is ScenarioId {
   return v !== undefined && (SCENARIO_IDS as readonly string[]).includes(v);
