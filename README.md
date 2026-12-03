@@ -117,12 +117,13 @@ Wake Lock API, and has no UI framework.
 
 ### Tests
 
-- **98 unit tests** cover:
+- **101 unit tests** cover:
   - intent matching in two languages;
   - the rate counter (frame-rate, noise and tempo sweeps);
   - session scoring;
   - the metronome's drift;
   - the call button's hold;
+  - the screen wake lock;
   - emergency numbers;
   - i18n completeness.
 - **21 end-to-end tests** run on a Pixel 7 profile, plus a Chromium camera project fed with a

@@ -77,7 +77,7 @@ also install it from Safari or Chrome.
 - **Offline.** A Workbox service worker precaches everything, including the WASM runtime and the
   pose model (about 21 MB). The camera coach works in airplane mode.
 - **Testing:**
-  - **98 unit tests:**
+  - **101 unit tests:**
     - a sweep of the rate counter over 80–140/min, 15–60 fps and added noise;
     - metronome drift;
     - intent matching in two languages;
@@ -133,7 +133,7 @@ also install it from Safari or Chrome.
 
 | Criterion (weight) | Where to look |
 |---|---|
-| **Technical complexity (35)** | On-device pose estimation (WASM, GPU→CPU fallback) and a custom signal pipeline (EMA, detrend, adaptive Schmitt trigger, sub-frame interpolation). Real-time voice loop with self-echo suppression; offline service worker with a 21 MB model. 119 automated tests, including a camera fed with real video. |
+| **Technical complexity (35)** | On-device pose estimation (WASM, GPU→CPU fallback) and a custom signal pipeline (EMA, detrend, adaptive Schmitt trigger, sub-frame interpolation). Real-time voice loop with self-echo suppression; offline service worker with a 21 MB model. 122 automated tests, including a camera fed with real video. |
 | **Originality (25)** | Most first aid apps are things to read. Bystander is something to talk to, and it watches your hands. The camera coach needs no hardware, no manikin and no account. |
 | **Completeness (25)** | Nine full protocols in two languages, practice and video analysis, 200+ emergency numbers, install flow, offline mode, test mode. Deployed and usable on any phone today. |
 | **Presentation (15)** | 2:16 demo video (real speech recognition, real pose detection on a CC-licensed CPR clip), README with architecture, sources and screenshots. |
