@@ -1,12 +1,12 @@
 # Devpost submission — Bystander
 
 Paste-ready text for the Devpost form. Fields are in the order Devpost asks for them.
-Replace `LIVE_URL` and `REPO_URL` after deploying.
+The links below are live.
 
 - **Project name:** Bystander
 - **Tagline (≤ 60 chars):** Hands-free first aid that talks you through it
-- **Try it:** LIVE_URL (open on a phone; Safari → Share → Add to Home Screen)
-- **Code:** REPO_URL
+- **Try it:** https://blamy11-z.github.io/bystander/ (open on a phone; Safari → Share → Add to Home Screen)
+- **Code:** https://github.com/blamy11-z/bystander
 - **Video:** upload `media/demo.mp4` to YouTube (unlisted is fine) and paste the link
 - **Built with:** typescript, vite, mediapipe, web-speech-api, webaudio, pwa, workbox, service-worker, playwright, vitest, github-pages
 

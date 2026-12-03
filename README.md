@@ -11,7 +11,7 @@ through the phone camera, and it knows your country's emergency number. It works
   <img src="media/screens/04-timer.png" width="200" alt="Burn cooling timer">
 </p>
 
-**Demo video (2:16):** [media/demo.mp4](media/demo.mp4)
+**Try it:** <https://blamy11-z.github.io/bystander/> (open on a phone) · **Demo video (2:16):** [media/demo.mp4](media/demo.mp4)
 
 > Bystander is a learning and support tool. It does **not** replace emergency services or
 > first aid training. Always call your local emergency number first.
