@@ -32,7 +32,10 @@ also install it from Safari or Chrome.
 - **Voice, hands-free.** Say what happened ("he's not breathing", "she's choking") and the right
   protocol opens. Every step is read aloud in a natural recorded voice, offline, even with the
   phone on silent. You move through the steps by saying "next",
-  "repeat" or "back". It works in English and Russian.
+  "repeat" or "back".
+- **Eight languages.** English, Spanish, French, German, Portuguese, Polish, Ukrainian and
+  Russian, each with its own recorded voice and voice commands. It starts in English and offers
+  the browser's language once.
 - **Nine emergencies:**
   - CPR;
   - choking;
@@ -53,10 +56,12 @@ also install it from Safari or Chrome.
   100–120 range and your longest pause.
 - **Check a video.** Load a recording of your practice and get the same analysis. The video never
   leaves your phone.
-- **The right number.** Emergency numbers for 200+ countries and territories, detected
+- **The right number.** Ambulance numbers for 231 countries and territories, detected
   automatically and changeable in Settings.
 - **Safe to explore.** Test mode is on by default and can never dial. Even with real calls on, the
   call button needs a 2-second hold, so a stray tap in a pocket never calls emergency services.
+  A banner on every screen says calls are off and links to the switch.
+- **Share.** One tap sends Bystander to friends, before they ever need it.
 
 ## How we built it
 
@@ -73,21 +78,24 @@ also install it from Safari or Chrome.
 
   The rate is the median of the last five intervals.
 - **Voice.** The Web Speech API handles recognition. Built-in device voices sound robotic and
-  differ from phone to phone, so every phrase the app can say (139 in two languages) is
-  pre-recorded with a neural voice, trimmed, and cached offline (3.9 MB). Playback runs through
+  differ from phone to phone, so every phrase the app can say (559 in eight languages) is
+  pre-recorded with a neural voice and trimmed. Only the chosen language is saved for offline use
+  (about 2 MB), so eight languages don't make the first load heavier. Playback runs through
   WebAudio and can be cut off instantly by "next". If a recording can't play, the app falls back
   to the best installed device voice and skips joke voices like iOS "Bubbles". Intent matching is our own and
-  understands Russian word endings by prefix. A negation ("not breathing") always routes to CPR.
+  understands word endings by prefix. A negation ("not breathing", "no respira", "atmet nicht",
+  "не дихає") always routes to CPR.
   Phrases heard while the app is speaking are dropped, so it never reacts to itself.
 - **Offline.** A Workbox service worker precaches everything, including the WASM runtime and the
   pose model (about 21 MB). The camera coach works in airplane mode.
 - **Testing:**
-  - **122 unit tests:**
+  - **149 unit tests:**
     - a sweep of the rate counter over 80–140/min, 15–60 fps and added noise;
     - metronome drift;
-    - intent matching in two languages;
+    - intent matching in eight languages;
+    - every translation keeps every step, timer, spoken line and number;
     - the call button's hold.
-  - **22 Playwright end-to-end tests on a phone profile.** They include a Chromium project whose
+  - **25 Playwright end-to-end tests on a phone profile.** They include a Chromium project whose
     *webcam is a real CPR video* (CC BY 3.0). We measured that video's true rate by hand-built
     tracking, without MediaPipe: 97/min. The coach has to read 97 ± 8 live, from a file, during a
     full 60-second practice, and after an offline reload.
@@ -125,7 +133,8 @@ also install it from Safari or Chrome.
 
 ## What's next
 
-- More languages: Spanish, Polish, Ukrainian, Arabic and Hindi first.
+- More languages: Arabic, Hindi and Turkish next, and a review of every translation by native-speaking
+  first aid instructors.
 - Compression depth estimation, using a known body size as the scale.
 - An AED map built from open data, cached for offline use.
 - A classroom mode, so a teacher can run a CPR practice for a whole class with one phone per
@@ -140,7 +149,7 @@ also install it from Safari or Chrome.
 |---|---|
 | **Technical complexity (35)** | On-device pose estimation (WASM, GPU→CPU fallback) and a custom signal pipeline (EMA, detrend, adaptive Schmitt trigger, sub-frame interpolation). Real-time voice loop with self-echo suppression; offline service worker with a 21 MB model and a recorded voice. 144 automated tests, including a camera fed with real video. |
 | **Originality (25)** | Most first aid apps are things to read. Bystander is something to talk to, and it watches your hands. The camera coach needs no hardware, no manikin and no account. |
-| **Completeness (25)** | Nine full protocols in two languages, practice and video analysis, 200+ emergency numbers, install flow, offline mode, test mode. Deployed and usable on any phone today. |
+| **Completeness (25)** | Nine full protocols in eight languages, practice and video analysis, ambulance numbers for 231 countries, install flow, offline mode, test mode. Deployed and usable on any phone today. |
 | **Presentation (15)** | 2:16 demo video (real speech recognition, real pose detection on a CC-licensed CPR clip), README with architecture, sources and screenshots. |
 
 ## GenHacks — Healthcare & Environmental track

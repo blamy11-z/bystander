@@ -56,7 +56,8 @@ const L = {
   sc2: 'Where time matters, there is a timer, like twenty minutes of cooling for a burn.',
   pr1: 'And you can learn the rhythm before you ever need it. One minute, on a pillow.',
   pr2: 'Then you see your average rate, your time in the right range, and your longest pause.',
-  any1: 'It knows the emergency number in over two hundred countries.',
+  lang1: 'It speaks eight languages, each with its own recorded voice.',
+  any1: 'It knows the ambulance number in two hundred and thirty one countries.',
   any2: 'It installs from Safari or Chrome. Everything, even the pose model, is stored on the phone, so it works in airplane mode.',
   outro: 'Bystander. Learn it today, so when it matters, you already know what to do.',
 };
@@ -112,6 +113,14 @@ await ctx.addInitScript(() => {
     src.buffer = buf;
     src.connect(d);
     src.start();
+  };
+  // The app plays its recorded phrases through WebAudio. Refuse them here, so it falls back to
+  // speechSynthesis above, which the demo dubs with the same neural voice (en-US-AvaNeural).
+  const realFetch = window.fetch.bind(window);
+  window.fetch = (input, init) => {
+    const url = typeof input === 'string' ? input : input.url;
+    if (/\/voice\/[0-9a-f]{8}\.mp3$/.test(url)) return Promise.reject(new TypeError('demo: dubbed instead'));
+    return realFetch(input, init);
   };
   // Touches, drawn as circles in the video.
   addEventListener('pointerdown', (e) => window.__touch(Date.now(), 'down', e.clientX, e.clientY), true);
@@ -255,6 +264,14 @@ await gap(1000);
 
 // ——— 6. Anywhere ———
 section('anywhere');
+await page.goto(base);
+await gap(300);
+const langs = narrate(L.lang1);
+const pick = page.getByTestId('lang-select');
+for (const l of ['es', 'de', 'uk']) { await gap(900); await pick.selectOption(l); }
+await langs;
+await gap(500);
+await pick.selectOption('en');
 await page.goto(base + '#/settings');
 await gap(300);
 const num = narrate(L.any1);

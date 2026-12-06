@@ -23,30 +23,33 @@ FPS = 30
 W, H = 1920, 1080
 SR = 48000
 
-BG = (11, 11, 12)
-TEXT = (243, 243, 243)
-MUTED = (150, 150, 158)
-RED = (229, 72, 77)
-AMBER = (245, 165, 36)
+# The app's own palette and typeface (src/styles.css): safety-sign green on a light plate.
+BG = (237, 241, 239)
+TEXT = (0, 0, 0)
+MUTED = (75, 84, 80)
+GREEN = (0, 117, 74)
+RED = (200, 16, 46)
 
-FONTS = Path('C:/Windows/Fonts')
-def font(name, size):
-    return ImageFont.truetype(str(FONTS / name), size)
-F_LABEL = font('seguisb.ttf', 26)
-F_TITLE = font('segoeuib.ttf', 76)
-F_BODY = font('segoeui.ttf', 36)
-F_SUB = font('seguisb.ttf', 38)
-F_BRAND = font('segoeuib.ttf', 110)
-F_CHIP = font('seguisb.ttf', 28)
+FONT_FILE = ROOT / 'node_modules' / '@fontsource-variable' / 'atkinson-hyperlegible-next' / 'files' / 'atkinson-hyperlegible-next-latin-wght-normal.woff2'
+def font(weight, size):
+    f = ImageFont.truetype(str(FONT_FILE), size)
+    f.set_variation_by_axes([weight])
+    return f
+F_LABEL = font(700, 28)
+F_TITLE = font(800, 76)
+F_BODY = font(400, 36)
+F_SUB = font(700, 38)
+F_BRAND = font(800, 110)
+F_CHIP = font(700, 28)
 
 SECTIONS = {
     'intro': None,
-    'voice': ('VOICE', 'Say what happened.', 'Speech recognition opens the right protocol. Every step is read aloud.'),
-    'call': ('CALLING', 'Hold to call.', 'Two seconds, so a stray tap never dials. Test mode keeps calls off until you turn them on.'),
-    'coach': ('CPR COACH', 'It counts every compression.', 'Pose detection runs on the phone. Live rate, voice hints and a 110/min metronome.'),
-    'scenarios': ('9 EMERGENCIES', 'From choking to burns.', 'Steps follow the ERC and IFRC 2025 guidelines, with timers where time matters.'),
-    'practice': ('PRACTICE', 'One minute on a pillow.', 'Average rate, time in the 100–120 range and the longest pause.'),
-    'anywhere': ('ANYWHERE', 'Works offline.', 'Emergency numbers for 200+ countries. No account, no tracking, nothing uploaded.'),
+    'voice': ('Voice', 'Say what happened.', 'Speech recognition opens the right protocol. Every step is read aloud.'),
+    'call': ('Calling', 'Hold to call.', 'Two seconds, so a stray tap never dials. Test mode keeps calls off until you turn them on.'),
+    'coach': ('CPR coach', 'It counts every compression.', 'Pose detection runs on the phone. Live rate, voice hints and a 110/min metronome.'),
+    'scenarios': ('Nine emergencies', 'From choking to burns.', 'Steps follow the ERC and IFRC 2025 guidelines, with timers where time matters.'),
+    'practice': ('Practice', 'One minute on a pillow.', 'Average rate, time in the 100–120 range and the longest pause.'),
+    'anywhere': ('Anywhere', 'Eight languages. Works offline.', 'Ambulance numbers for 231 countries. No account, no tracking, nothing uploaded.'),
     'outro': None,
 }
 
@@ -102,24 +105,20 @@ def rounded_mask(w, h, r):
 SCREEN_MASK = rounded_mask(SW, SH, 48)
 base = Image.new('RGB', (W, H), BG)
 d = ImageDraw.Draw(base)
-d.rounded_rectangle((PX - 14, PY - 14, PX + SW + 13, PY + SH + 13), 62, fill=(24, 24, 27), outline=(44, 44, 48), width=2)
+d.rounded_rectangle((PX - 14, PY - 14, PX + SW + 13, PY + SH + 13), 62, fill=(0, 0, 0))
 
 
 def brand_mark(size):
-    """The app icon's heart with a pulse line, drawn at `size` px."""
-    s = size / 24
-    img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    """The app icon (src/ui/icons.ts brandMark): a white cross on a green sign, at `size` px."""
+    k = 4  # drawn large, then scaled down for smooth edges
+    s = size * k / 48
+    img = Image.new('RGBA', (size * k, size * k), (0, 0, 0, 0))
     dd = ImageDraw.Draw(img)
-    pts = []
-    for i in range(0, 361, 3):  # heart curve
-        a = math.radians(i)
-        x = 16 * math.sin(a) ** 3
-        y = 13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)
-        pts.append((12 * s + x * 0.66 * s, 11.2 * s - y * 0.66 * s))
-    dd.polygon(pts, fill=RED)
-    line = [(1.5, 11), (7, 11), (8.4, 9.4), (9.8, 12.6), (11.6, 6.6), (13.4, 14.4), (14.8, 11), (22.5, 11)]
-    dd.line([(x * s, y * s) for x, y in line], fill=BG, width=max(2, round(1.4 * s)), joint='curve')
-    return img
+    dd.rounded_rectangle((0, 0, size * k - 1, size * k - 1), round(10 * s), fill=GREEN)
+    cross = [(20, 9.5), (28, 9.5), (28, 20), (38.5, 20), (38.5, 28), (28, 28), (28, 38.5), (20, 38.5),
+             (20, 28), (9.5, 28), (9.5, 20), (20, 20)]
+    dd.polygon([(x * s, y * s) for x, y in cross], fill=(255, 255, 255))
+    return img.resize((size, size), Image.LANCZOS)
 
 
 def wrap(draw, text, fnt, width):
@@ -145,20 +144,20 @@ def panel(section):
     dd = ImageDraw.Draw(img)
     spec = SECTIONS.get(section)
     if section in ('intro', 'outro'):
-        mark = brand_mark(150)
-        img.alpha_composite(mark, (TX - 10, 250))
+        mark = brand_mark(130)
+        img.alpha_composite(mark, (TX, 260))
         dd.text((TX, 410), 'Bystander', font=F_BRAND, fill=TEXT)
         sub = 'First aid that talks you through it.' if section == 'intro' else 'Learn it today. Use it when it matters.'
         dd.text((TX + 4, 550), sub, font=F_BODY, fill=MUTED)
         if section == 'outro':
             y = 640
-            for line in ('Free · offline · open source', 'Guidance: ERC 2025 · IFRC 2025', 'Not a replacement for emergency services.'):
+            for line in ('Free, works offline, open source.', 'Eight languages. Guidance from ERC and IFRC 2025.', 'Not a replacement for emergency services.'):
                 dd.text((TX + 4, y), line, font=F_LABEL, fill=MUTED)
                 y += 44
         return img
     label, title, body = spec
     y = 250
-    dd.text((TX, y), label, font=F_LABEL, fill=RED)
+    dd.text((TX, y), label, font=F_LABEL, fill=GREEN)
     y += 56
     for line in wrap(dd, title, F_TITLE, TW):
         dd.text((TX - 3, y), line, font=F_TITLE, fill=TEXT)
@@ -227,7 +226,7 @@ for e in events:
         continue
     dur = e['ms'] / 1000
     text = e['text'] if e['type'] == 'narr' else f'“{e["text"]}”'
-    colour = TEXT if e['type'] == 'narr' else AMBER
+    colour = TEXT if e['type'] == 'narr' else RED
     chunks = chunk(text)
     total = sum(len(c) for c in chunks)
     speech = max(0.5, dur - 0.45)  # edge-tts clips end with ~0.45 s of silence
@@ -296,7 +295,7 @@ def draw_frame(k):
             r = 26 if s <= b else 26 + (s - b) * 40
             size = int(2 * r + 8)
             layer = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-            ImageDraw.Draw(layer).ellipse((4, 4, size - 4, size - 4), fill=(255, 255, 255, int(70 * fade)), outline=(255, 255, 255, int(200 * fade)), width=3)
+            ImageDraw.Draw(layer).ellipse((4, 4, size - 4, size - 4), fill=(0, 0, 0, int(45 * fade)), outline=(0, 0, 0, int(170 * fade)), width=3)
             paste_layer(img, layer, PX + x * 2 * SCALE - size / 2, PY + y * 2 * SCALE - size / 2)
     for c in CUT_AT:  # "60 seconds later" chip
         if c is not None and c <= s < c + 1.8:
@@ -305,7 +304,7 @@ def draw_frame(k):
             tw = int(PROBE.textlength(label, font=F_CHIP))
             layer = Image.new('RGBA', (tw + 48, 58), (0, 0, 0, 0))
             ld = ImageDraw.Draw(layer)
-            ld.rounded_rectangle((2, 2, tw + 46, 56), 27, fill=(20, 20, 22, int(235 * al2)), outline=(60, 60, 64, int(255 * al2)), width=2)
+            ld.rounded_rectangle((2, 2, tw + 46, 56), 27, fill=(0, 0, 0, int(235 * al2)))
             ld.text((24, 10), label, font=F_CHIP, fill=(243, 243, 243, int(255 * al2)))
             paste_layer(img, layer, PX + SW / 2 - (tw + 48) / 2, PY + SH - 172)
     ov = ImageDraw.Draw(img)
