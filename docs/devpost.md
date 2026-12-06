@@ -147,10 +147,10 @@ also install it from Safari or Chrome.
 
 | Criterion (weight) | Where to look |
 |---|---|
-| **Technical complexity (35)** | On-device pose estimation (WASM, GPU→CPU fallback) and a custom signal pipeline (EMA, detrend, adaptive Schmitt trigger, sub-frame interpolation). Real-time voice loop with self-echo suppression; offline service worker with a 21 MB model and a recorded voice. 144 automated tests, including a camera fed with real video. |
+| **Technical complexity (35)** | On-device pose estimation (WASM, GPU→CPU fallback) and a custom signal pipeline (EMA, detrend, adaptive Schmitt trigger, sub-frame interpolation). Real-time voice loop with self-echo suppression; offline service worker with a 21 MB model and a recorded voice. 174 automated tests, including a camera fed with real video. |
 | **Originality (25)** | Most first aid apps are things to read. Bystander is something to talk to, and it watches your hands. The camera coach needs no hardware, no manikin and no account. |
 | **Completeness (25)** | Nine full protocols in eight languages, practice and video analysis, ambulance numbers for 231 countries, install flow, offline mode, test mode. Deployed and usable on any phone today. |
-| **Presentation (15)** | 2:16 demo video (real speech recognition, real pose detection on a CC-licensed CPR clip), README with architecture, sources and screenshots. |
+| **Presentation (15)** | 2:26 demo video (real speech recognition, real pose detection on a CC-licensed CPR clip), README with architecture, sources and screenshots. |
 
 ## GenHacks — Healthcare & Environmental track
 
@@ -180,4 +180,10 @@ barrier in three places:
   by Migimigi, CC BY 3.0, via Wikimedia Commons. It is shown through the phone's camera, the same
   way a user's camera would feed it.
 - Built with help from an AI coding assistant (Claude). Every medical step was checked by hand
-  against the cited guidelines.
+  against the cited guidelines. The Spanish, French, German, Portuguese, Polish and Ukrainian texts
+  were translated with AI help from the checked English and Russian ones; automated tests make sure
+  no step, timer or number is lost, but they still need a review by native-speaking first aid
+  instructors.
+- Libraries: MediaPipe Tasks Vision (Apache 2.0), Vite, vite-plugin-pwa / Workbox, Fontsource
+  (Atkinson Hyperlegible Next, Golos Text; SIL OFL), Playwright, Vitest. Emergency numbers compiled from
+  Wikipedia (CC BY-SA 4.0).
