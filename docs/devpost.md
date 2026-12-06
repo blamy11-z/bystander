@@ -7,7 +7,7 @@ The links below are live.
 - **Tagline (≤ 60 chars):** Hands-free first aid that talks you through it
 - **Try it:** https://blamy11-z.github.io/bystander/ (open on a phone; Safari → Share → Add to Home Screen)
 - **Code:** https://github.com/blamy11-z/bystander
-- **Video:** upload `media/demo.mp4` to YouTube (unlisted is fine) and paste the link
+- **Video:** https://youtu.be/hYUj6_6CGUw
 - **Built with:** typescript, vite, mediapipe, web-speech-api, webaudio, pwa, workbox, service-worker, playwright, vitest, github-pages
 
 ---
