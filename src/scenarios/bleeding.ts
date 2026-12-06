@@ -1,7 +1,7 @@
-import { SOURCES, type Scenario } from './types';
+import { SOURCES, type ScenarioBase } from './types';
 
 // ERC Guidelines 2025 First Aid — "Control of life-threatening bleeding".
-export const bleeding: Scenario = {
+export const bleeding: ScenarioBase = {
   id: 'bleeding',
   title: { en: 'Severe bleeding', ru: 'Сильное кровотечение' },
   keywords: {

@@ -1,10 +1,10 @@
-import type { Lang } from '../settings';
+import { LANG_LOCALE, type Lang } from '../i18n/langs';
 import { audioContext } from '../audio';
 import { clipKey } from './clipKey';
 import { CLIPS } from './clips';
 import { pickVoice } from './pickVoice';
 
-const LOCALE: Record<Lang, string> = { en: 'en-US', ru: 'ru-RU' };
+const LOCALE = LANG_LOCALE;
 
 type RecResult = ArrayLike<{ transcript: string }> & { isFinal: boolean };
 type Rec = {

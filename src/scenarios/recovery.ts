@@ -1,9 +1,9 @@
-import { SOURCES, type Scenario } from './types';
+import { SOURCES, type ScenarioBase } from './types';
 
 // ERC Guidelines 2025 First Aid — "Recovery position" and Table 3 (ABCDE):
 // lateral position for decreased responsiveness of non-traumatic cause, breathing normally;
 // not for agonal breathing or trauma; keep reassessing breathing.
-export const recovery: Scenario = {
+export const recovery: ScenarioBase = {
   id: 'recovery',
   title: { en: 'Unresponsive but breathing', ru: 'Без сознания, но дышит' },
   keywords: {

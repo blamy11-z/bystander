@@ -1,8 +1,7 @@
-import type { Lang } from '../settings';
+import { LANG_LOCALE, type Lang } from '../i18n/langs';
 
 export type VoiceLike = Pick<SpeechSynthesisVoice, 'name' | 'lang' | 'localService' | 'default'>;
 
-const MAIN_LOCALE: Record<Lang, string> = { en: 'en-us', ru: 'ru-ru' };
 
 // Joke and robotic voices that iOS and macOS list next to normal ones (Eloquence and classic
 // MacinTalk). Picking one of them in an emergency would be worse than no voice at all.
@@ -15,7 +14,7 @@ function score(v: VoiceLike, lang: Lang, online: boolean): number {
   else if (/enhanced|siri/i.test(name)) s += 30;
   else if (/google/i.test(name)) s += 20;
   if (/desktop/i.test(name)) s -= 10;
-  if (v.lang.toLowerCase().replace('_', '-') === MAIN_LOCALE[lang]) s += 5;
+  if (v.lang.toLowerCase().replace('_', '-') === LANG_LOCALE[lang].toLowerCase()) s += 5;
   if (v.localService) s += 2;
   if (v.default) s += 1;
   if (!online && !v.localService) s -= 1000;

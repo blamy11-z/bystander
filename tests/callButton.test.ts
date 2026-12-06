@@ -17,7 +17,7 @@ describe('createCallButton', () => {
     vi.advanceTimersByTime(3000);
     release(button(root));
     expect(dial).not.toHaveBeenCalled();
-    expect(note(root)).toMatch(/Demo/);
+    expect(note(root)).toMatch(/Test mode/);
     expect(note(root)).toContain('112');
   });
 

@@ -1,9 +1,9 @@
-import { SOURCES, type Scenario } from './types';
+import { SOURCES, type ScenarioBase } from './types';
 
 // ERC Guidelines 2025 First Aid — "Opioid overdose": recognise slow/irregular/absent breathing,
 // extreme drowsiness, pinpoint pupils; if unresponsive and not breathing normally, call and start CPR;
 // intranasal naloxone; follow package instructions for repeat dose; reassess.
-export const opioid: Scenario = {
+export const opioid: ScenarioBase = {
   id: 'opioid',
   title: { en: 'Overdose', ru: 'Передозировка' },
   keywords: {

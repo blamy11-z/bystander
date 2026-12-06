@@ -27,11 +27,18 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Everything, including the pose model, its WASM runtime and the recorded voice, so it all works offline.
-        globPatterns: ['**/*.{js,css,html,wasm,task,png,svg,webmanifest,webm,mp4,mp3,woff2}'],
+        // Everything, including the pose model and its WASM runtime, so it all works offline.
+        globPatterns: ['**/*.{js,css,html,wasm,task,png,svg,webmanifest,webm,mp4,woff2}'],
         maximumFileSizeToCacheInBytes: 20_000_000,
         navigateFallback: '/bystander/index.html',
         cleanupOutdatedCaches: true,
+        // The recorded voice is 8 languages × ~70 phrases: only the chosen language is saved
+        // (src/voice/cache.ts fills this cache); the rest is fetched when needed and kept.
+        runtimeCaching: [{
+          urlPattern: ({ url }) => url.pathname.includes('/voice/') && url.pathname.endsWith('.mp3'),
+          handler: 'CacheFirst',
+          options: { cacheName: 'bystander-voice' },
+        }],
       },
     }),
   ],

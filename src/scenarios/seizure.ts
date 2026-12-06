@@ -1,10 +1,10 @@
-import { SOURCES, type Scenario } from './types';
+import { SOURCES, type ScenarioBase } from './types';
 
 // IFRC Guidelines 2025 — "Seizure", first aid steps 1–5 and "Access help":
 // protect from harm, padding under head, do not restrain, nothing in the mouth,
 // access EMS if > 5 consecutive minutes / first seizure / injured / not regaining responsiveness / in doubt;
 // after: check breathing, side position if breathing normally, otherwise CPR.
-export const seizure: Scenario = {
+export const seizure: ScenarioBase = {
   id: 'seizure',
   title: { en: 'Seizure', ru: 'Судороги' },
   keywords: {

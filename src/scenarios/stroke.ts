@@ -1,8 +1,8 @@
-import { SOURCES, type Scenario } from './types';
+import { SOURCES, type ScenarioBase } from './types';
 
 // ERC Guidelines 2025 First Aid — "Stroke": use a stroke assessment scale (FAST / BE-FAST)
 // to shorten time to recognition and call for help. Recovery position per "Recovery position".
-export const stroke: Scenario = {
+export const stroke: ScenarioBase = {
   id: 'stroke',
   title: { en: 'Stroke', ru: 'Инсульт' },
   keywords: {

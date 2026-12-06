@@ -104,7 +104,7 @@ function scenarioView(s: Scenario, lang: Lang, pulseCall: () => void): { el: HTM
   };
 
   const el = h('section', { class: 'scenario' },
-    h('header', { class: 'scenario-head' }, sign(s.id), h('h2', { class: 'big-heading' }, s.title[lang])),
+    h('header', { class: 'scenario-head' }, sign(s.id, s.id === 'cpr' ? 'sign sign-critical' : 'sign'), h('h2', { class: 'big-heading' }, s.title[lang])),
     body,
     canListen() ? h('p', { class: 'muted voice-hint' }, icon('mic'), t('emergency.voiceHint', lang)) : null,
     h('p', { class: 'source' }, `${t('emergency.source', lang)}: `,

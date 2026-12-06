@@ -1,9 +1,9 @@
-import { SOURCES, type Scenario } from './types';
+import { SOURCES, type ScenarioBase } from './types';
 
 // ERC Guidelines 2025 Adult BLS — "Concise resuscitation guidelines for all responders":
 // Recognising cardiac arrest; Alerting the emergency services; High quality chest compressions;
 // Rescue breaths; AED. Depth 5–6 cm and rate 100–120/min are the guideline's own values.
-export const cpr: Scenario = {
+export const cpr: ScenarioBase = {
   id: 'cpr',
   title: { en: 'Not breathing', ru: 'Не дышит' },
   keywords: {

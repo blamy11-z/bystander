@@ -39,7 +39,7 @@ export const en = {
   'emergency.voiceHint': 'Say “next”, “repeat” or “back”.',
   'call.hold': 'Hold to call {n}',
   'call.holdHint': 'Keep holding for 2 seconds to call {n}.',
-  'call.demo': 'Demo: this would call {n}. Test mode is on, so nothing was dialled.',
+  'call.demo': 'Test mode: this would call {n}. Nothing was dialled. Turn on real calls in Settings.',
   'call.calling': 'Calling {n}…',
   'call.sayHold': 'To call, hold the red button for two seconds.',
   'timer.restart': 'Restart timer',
@@ -118,6 +118,15 @@ export const en = {
   'home.installSub': 'Works without internet',
   'coach.beat': 'Count',
   'testMode.banner': 'Test mode: calls are off',
+  'testMode.turnOn': 'Turn on',
+  'home.share': 'Share Bystander',
+  'home.shareSub': 'Send it to friends before they need it',
+  'share.text': 'Bystander: a free first aid coach that talks you through an emergency. Works offline.',
+  'share.copied': 'Link copied. Paste it in a message.',
+  'lang.offer': 'Bystander also speaks English.',
+  'lang.switch': 'Switch to English',
+  'lang.keep': 'No, thanks',
+  'settings.numberNote': 'Ambulance numbers for {n} countries and territories. On a mobile phone, 112 also works in most of Europe and many other countries.',
 } as const;
 
 export type Key = keyof typeof en;

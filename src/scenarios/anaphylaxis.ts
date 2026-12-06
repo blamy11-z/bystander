@@ -1,8 +1,8 @@
-import { SOURCES, type Scenario } from './types';
+import { SOURCES, type ScenarioBase } from './types';
 
 // ERC Guidelines 2025 First Aid — "Anaphylaxis": call 112, seated or lying position,
 // IM adrenaline autoinjector in the outer thigh ASAP, second dose if symptoms persist after 5 min.
-export const anaphylaxis: Scenario = {
+export const anaphylaxis: ScenarioBase = {
   id: 'anaphylaxis',
   title: { en: 'Severe allergic reaction', ru: 'Тяжёлая аллергия' },
   keywords: {

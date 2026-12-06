@@ -43,7 +43,7 @@ test('in test mode a long hold on the call button only shows a demo note', async
   await page.mouse.down();
   await page.waitForTimeout(2600);
   await page.mouse.up();
-  await expect(page.getByTestId('call-note')).toContainText('Demo');
+  await expect(page.getByTestId('call-note')).toContainText('Test mode');
   expect(page.url()).toBe(before);
 });
 

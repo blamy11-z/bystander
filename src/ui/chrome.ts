@@ -8,7 +8,9 @@ import { navigate } from './router';
 export function testModeBanner(): HTMLElement | null {
   if (!getSettings().testMode) return null;
   return h('button', { class: 'test-banner', type: 'button', 'data-testid': 'test-mode-banner', onclick: () => navigate('settings') },
-    h('span', { class: 'test-dot', 'aria-hidden': 'true' }), t('testMode.banner'));
+    h('span', { class: 'test-dot', 'aria-hidden': 'true' }),
+    h('span', { class: 'test-text' }, t('testMode.banner')),
+    h('span', { class: 'test-action' }, t('testMode.turnOn'), icon('chevron', 'icon test-chevron')));
 }
 
 export function backBar(title: string): HTMLElement {

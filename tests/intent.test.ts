@@ -14,6 +14,18 @@ describe('matchScenario', () => {
     ['у него судороги', 'ru', 'seizure'],
     ['an allergic reaction', 'en', 'anaphylaxis'],
     ['он упал в обморок', 'ru', 'recovery'],
+    ['¡No respira!', 'es', 'cpr'],
+    ['se está atragantando', 'es', 'choking'],
+    ['il ne respire pas', 'fr', 'cpr'],
+    ['elle s’est brûlée', 'fr', 'burns'],
+    ['er atmet nicht mehr', 'de', 'cpr'],
+    ['sie hat einen krampfanfall', 'de', 'seizure'],
+    ['ele não respira', 'pt', 'cpr'],
+    ['está sangrando muito', 'pt', 'bleeding'],
+    ['on nie oddycha', 'pl', 'cpr'],
+    ['zadławił się', 'pl', 'choking'],
+    ['він не дихає', 'uk', 'cpr'],
+    ['сильна кровотеча', 'uk', 'bleeding'],
   ] as const)('"%s" → %s', (text, lang, id) => {
     expect(matchScenario(text, lang)).toBe(id);
   });
@@ -57,6 +69,13 @@ describe('matchCommand', () => {
     ['стоп', 'ru', 'stop'],
     ['вызови скорую', 'ru', 'call'],
     ['call an ambulance', 'en', 'call'],
+    ['siguiente', 'es', 'next'],
+    ['répète', 'fr', 'repeat'],
+    ['weiter', 'de', 'next'],
+    ['voltar', 'pt', 'back'],
+    ['powtórz', 'pl', 'repeat'],
+    ['далі', 'uk', 'next'],
+    ['wezwij pogotowie', 'pl', 'call'],
   ] as const)('"%s" → %s', (text, lang, cmd) => {
     expect(matchCommand(text, lang)).toBe(cmd);
   });

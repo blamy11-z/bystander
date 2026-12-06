@@ -1,11 +1,18 @@
 import { getSettings, type Lang } from '../settings';
+import { de } from './de';
 import { en, type Key } from './en';
+import { es } from './es';
+import { fr } from './fr';
+import { pl } from './pl';
+import { pt } from './pt';
 import { ru } from './ru';
+import { uk } from './uk';
 
-const dicts: Record<Lang, Record<Key, string>> = { en, ru };
+const dicts: Record<Lang, Record<Key, string>> = { en, es, fr, de, pt, pl, uk, ru };
 
 export type { Key };
-export { detectLang } from './detect';
+export { suggestLang } from './detect';
+export { LANGS, LANG_NAME, LANG_LOCALE, isLang } from './langs';
 
 export function t(key: Key, lang: Lang = getSettings().lang): string {
   return dicts[lang][key] ?? en[key];

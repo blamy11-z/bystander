@@ -11,6 +11,7 @@ import { installScreen, listenForInstallPrompt } from './ui/screens/install';
 import { settingsScreen } from './ui/screens/settings';
 import { trainingScreen } from './ui/screens/training';
 import { videoScreen } from './ui/screens/video';
+import { cacheVoice } from './voice/cache';
 
 document.documentElement.lang = getSettings().lang;
 
@@ -27,3 +28,6 @@ listenForInstallPrompt();
 unlockAudioOnGesture();
 
 startRouter();
+
+// Save the voice of the chosen language for offline use, once the page has settled.
+setTimeout(() => void cacheVoice(getSettings().lang), 1500);

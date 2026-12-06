@@ -23,11 +23,54 @@ const COMMANDS: Record<Lang, [Command, string[]][]> = {
     ['stop', ['стоп', 'пауза', 'хватит', 'тихо']],
     ['call', ['позвони', 'звони', 'вызови', 'скорую', 'скорая']],
   ],
+  es: [
+    ['next', ['siguiente', 'sigue', 'continúa', 'hecho', 'listo']],
+    ['back', ['atrás', 'anterior', 'vuelve']],
+    ['repeat', ['repite', 'otra vez']],
+    ['stop', ['detente', 'pausa', 'silencio', 'basta']],
+    ['call', ['llama', 'ambulancia', 'emergencias']],
+  ],
+  fr: [
+    ['next', ['suivant', 'continue', 'ensuite', 'terminé']],
+    ['back', ['retour', 'précédent', 'reviens']],
+    ['repeat', ['répète', 'encore', 'pardon']],
+    ['stop', ['stop', 'pause', 'silence', 'arrête']],
+    ['call', ['appelle', 'ambulance', 'samu', 'secours']],
+  ],
+  de: [
+    ['next', ['weiter', 'nächster', 'fertig', 'okay']],
+    ['back', ['zurück', 'vorheriger']],
+    ['repeat', ['nochmal', 'wiederhole', 'wie bitte']],
+    ['stop', ['stopp', 'pause', 'ruhe', 'leise']],
+    ['call', ['ruf an', 'anrufen', 'krankenwagen', 'notruf']],
+  ],
+  pt: [
+    ['next', ['próximo', 'seguinte', 'continua', 'pronto']],
+    ['back', ['voltar', 'volta', 'anterior']],
+    ['repeat', ['repete', 'de novo', 'outra vez']],
+    ['stop', ['parar', 'pausa', 'silêncio', 'chega']],
+    ['call', ['liga', 'ambulância', 'samu', 'emergência']],
+  ],
+  pl: [
+    ['next', ['dalej', 'następny', 'gotowe', 'kontynuuj']],
+    ['back', ['wstecz', 'cofnij', 'poprzedni']],
+    ['repeat', ['powtórz', 'jeszcze raz', 'nie zrozumiałem']],
+    ['stop', ['stop', 'pauza', 'cisza', 'wystarczy']],
+    ['call', ['zadzwoń', 'dzwoń', 'karetkę', 'pogotowie']],
+  ],
+  uk: [
+    ['next', ['далі', 'наступний', 'готово', 'продовжуй']],
+    ['back', ['назад', 'попередній', 'повернись']],
+    ['repeat', ['повтори', 'ще раз', 'не зрозумів']],
+    ['stop', ['стоп', 'пауза', 'досить', 'тихо']],
+    ['call', ['подзвони', 'дзвони', 'виклич', 'швидку']],
+  ],
 };
 
 export function normalize(text: string): string[] {
   return text
     .toLowerCase()
+    .normalize('NFC')
     .replace(/ё/g, 'е')
     .replace(/['’]/g, '')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
@@ -48,7 +91,8 @@ function phraseMatches(phrase: string, words: string[]): boolean {
   return normalize(phrase).every((k) => words.some((w) => wordMatches(k, w)));
 }
 
-const NEGATIONS = new Set(['не', 'нет', 'not', 'no']);
+// "not breathing" in every language: a CPR phrase with one of these words always wins.
+const NEGATIONS = new Set(['не', 'нет', 'not', 'no', 'ne', 'pas', 'nicht', 'kein', 'keine', 'nie', 'ні', 'não', 'немає', 'brak', 'sans', 'sin', 'sem']);
 
 /**
  * The most specific phrase wins (more matched words), so "unconscious but breathing"

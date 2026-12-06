@@ -1,7 +1,7 @@
-import { SOURCES, type Scenario } from './types';
+import { SOURCES, type ScenarioBase } from './types';
 
 // ERC Guidelines 2025 First Aid — "Choking in an adult person".
-export const choking: Scenario = {
+export const choking: ScenarioBase = {
   id: 'choking',
   title: { en: 'Choking', ru: 'Подавился' },
   keywords: {

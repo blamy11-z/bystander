@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SCENARIOS, SCENARIO_IDS } from '../src/scenarios';
+import { LANGS } from '../src/i18n/langs';
+import { SCENARIOS, SCENARIO_IDS, TRANSLATIONS } from '../src/scenarios';
 
 describe('scenarios', () => {
   it('covers all nine emergencies', () => {
@@ -21,6 +22,35 @@ describe('scenarios', () => {
     expect(s.source.url.startsWith('https://')).toBe(true);
     expect(s.keywords.en.length).toBeGreaterThanOrEqual(3);
     expect(s.keywords.ru.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(Object.keys(TRANSLATIONS))('the %s translation has every step, spoken line and timer of the original', (lang) => {
+    const tr = TRANSLATIONS[lang as keyof typeof TRANSLATIONS];
+    for (const id of SCENARIO_IDS) {
+      const s = SCENARIOS[id];
+      const t = tr[id];
+      expect(t.title.trim(), `${lang} ${id}`).not.toBe('');
+      expect(t.keywords.length, `${lang} ${id}`).toBeGreaterThanOrEqual(3);
+      expect(t.steps.length, `${lang} ${id} steps`).toBe(s.steps.length);
+      s.steps.forEach((st, i) => {
+        const ts = t.steps[i];
+        const where = `${lang} ${id} step ${i}`;
+        expect(ts.text.trim(), where).not.toBe('');
+        expect(!!ts.say, `${where} say`).toBe(!!st.say);
+        expect(!!ts.label, `${where} timer label`).toBe(!!st.timer);
+        expect(!!ts.done, `${where} timer done`).toBe(!!st.timer?.done);
+        // Numbers in an instruction (5–6 cm, 100–120, 10 seconds…) must survive translation.
+        for (const n of st.text.en.match(/\d+/g) ?? []) expect(ts.text, `${where} keeps ${n}`).toContain(n);
+      });
+    }
+  });
+
+  it('every language has every scenario in full', () => {
+    for (const lang of LANGS) {
+      for (const id of SCENARIO_IDS) {
+        for (const st of SCENARIOS[id].steps) expect(st.text[lang].trim(), `${lang} ${id}`).not.toBe('');
+      }
+    }
   });
 
   it('cpr asks to call before starting compressions', () => {
@@ -47,10 +77,13 @@ describe('scenarios', () => {
   it('keywords are lower-case and unique across scenarios', () => {
     const seen = new Map<string, string>();
     for (const id of SCENARIO_IDS) {
-      for (const k of [...SCENARIOS[id].keywords.en, ...SCENARIOS[id].keywords.ru]) {
-        expect(k).toBe(k.toLowerCase());
-        expect(seen.get(k), `"${k}" in ${id} and ${seen.get(k)}`).toBeUndefined();
-        seen.set(k, id);
+      for (const lang of LANGS) {
+        for (const k of SCENARIOS[id].keywords[lang]) {
+          expect(k).toBe(k.toLowerCase());
+          const key = `${lang}|${k}`;
+          expect(seen.get(key), `"${k}" (${lang}) in ${id} and ${seen.get(key)}`).toBeUndefined();
+          seen.set(key, id);
+        }
       }
     }
   });

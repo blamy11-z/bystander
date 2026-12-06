@@ -1,10 +1,10 @@
-import { SOURCES, type Scenario } from './types';
+import { SOURCES, type ScenarioBase } from './types';
 
 // IFRC Guidelines 2025 — "Burns": cool with running water at least 10, ideally 20 minutes;
 // no ice; remove jewellery not stuck; access EMS for large/deep/face/chemical/electric/flame burns;
 // cover (not wrap) with wet cloth or cling wrap; watch for hypothermia in children.
 // (ERC 2021 First Aid also recommends at least 20 min; ERC 2025 no longer covers burns.)
-export const burns: Scenario = {
+export const burns: ScenarioBase = {
   id: 'burns',
   title: { en: 'Burn', ru: 'Ожог' },
   keywords: {

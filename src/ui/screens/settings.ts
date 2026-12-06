@@ -1,10 +1,12 @@
 import { currentNumber } from '../../emergency/current';
 import { COUNTRIES, countryName } from '../../emergency/numbers';
-import { t } from '../../i18n';
+import { LANGS, LANG_NAME } from '../../i18n/langs';
+import { t, tf } from '../../i18n';
 import { getSettings, setSettings, type Lang } from '../../settings';
 import { backBar, testModeBanner } from '../chrome';
 import { h } from '../dom';
 import { render, type Screen } from '../router';
+import { cacheVoice } from '../../voice/cache';
 
 function rerender(): void {
   document.documentElement.lang = getSettings().lang;
@@ -38,9 +40,8 @@ function testModeSection(): HTMLElement {
 
 export const settingsScreen: Screen = () => {
   const s = getSettings();
-  const lang = h('select', { id: 'lang', onchange: (e) => { setSettings({ lang: (e.target as HTMLSelectElement).value as Lang }); rerender(); } },
-    h('option', { value: 'en' }, 'English'),
-    h('option', { value: 'ru' }, 'Русский'),
+  const lang = h('select', { id: 'lang', onchange: (e) => { const l = (e.target as HTMLSelectElement).value as Lang; setSettings({ lang: l, langOffered: true }); void cacheVoice(l); rerender(); } },
+    ...LANGS.map((l) => h('option', { value: l }, LANG_NAME[l])),
   ) as HTMLSelectElement;
   lang.value = s.lang;
 
@@ -51,7 +52,7 @@ export const settingsScreen: Screen = () => {
   } }, h('option', { value: '' }, t('settings.countryAuto'))) as HTMLSelectElement;
   const named = COUNTRIES.map((c) => ({ ...c, local: countryName(c.code, s.lang) }))
     .sort((a, b) => a.local.localeCompare(b.local, s.lang));
-  for (const c of named) country.append(h('option', { value: c.code }, `${c.local} — ${c.number}`));
+  for (const c of named) country.append(h('option', { value: c.code }, `${c.local}: ${c.number}`));
   country.value = s.country ?? '';
 
   const num = currentNumber();
@@ -66,6 +67,7 @@ export const settingsScreen: Screen = () => {
         h('strong', { 'data-testid': 'emergency-number' }, num.number),
       ),
       num.verified ? null : h('p', { class: 'warn' }, t('settings.numberUnverified')),
+      h('p', { class: 'muted small' }, tf('settings.numberNote', { n: COUNTRIES.length })),
     ),
     testModeSection(),
   );

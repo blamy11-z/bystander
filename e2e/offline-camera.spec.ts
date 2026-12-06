@@ -10,6 +10,8 @@ test('after one visit the whole app works offline, including the camera coach', 
     }
     return reg.active?.state;
   });
+  // The voice of the chosen language is saved in the background.
+  await expect(page.locator('html')).toHaveAttribute('data-voice-cached', 'en', { timeout: 60_000 });
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('button', { name: /Emergency/ })).toBeVisible();
