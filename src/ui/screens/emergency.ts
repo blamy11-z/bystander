@@ -8,6 +8,7 @@ import { createCallButton } from '../callButton';
 import { backBar, testModeBanner } from '../chrome';
 import { h } from '../dom';
 import { icon } from '../icons';
+import { sign } from '../signs';
 import { navigate, type Screen } from '../router';
 import { createTimer } from '../timer';
 import { keepAwake } from '../wakeLock';
@@ -23,7 +24,13 @@ function choiceView(lang: Lang): HTMLElement {
       ...SCENARIO_IDS.map((id) => h('button', {
         class: `btn scenario-btn${id === 'cpr' ? ' scenario-critical' : ''}`, type: 'button', 'data-testid': 'scenario-button',
         onclick: () => navigate('emergency', id),
-      }, SCENARIOS[id].title[lang])),
+      },
+      sign(id),
+      id === 'cpr'
+        ? h('span', { class: 'tile-text' },
+          h('span', { class: 'tile-title' }, SCENARIOS[id].title[lang]),
+          h('span', { class: 'tile-sub' }, t('emergency.cprSub', lang)))
+        : h('span', { class: 'tile-title' }, SCENARIOS[id].title[lang]))),
     ),
   );
 }
@@ -97,7 +104,7 @@ function scenarioView(s: Scenario, lang: Lang, pulseCall: () => void): { el: HTM
   };
 
   const el = h('section', { class: 'scenario' },
-    h('h2', { class: 'big-heading' }, s.title[lang]),
+    h('header', { class: 'scenario-head' }, sign(s.id), h('h2', { class: 'big-heading' }, s.title[lang])),
     body,
     canListen() ? h('p', { class: 'muted voice-hint' }, icon('mic'), t('emergency.voiceHint', lang)) : null,
     h('p', { class: 'source' }, `${t('emergency.source', lang)}: `,

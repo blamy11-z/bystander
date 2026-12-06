@@ -4,7 +4,7 @@ import { SOURCES, type Scenario } from './types';
 // to shorten time to recognition and call for help. Recovery position per "Recovery position".
 export const stroke: Scenario = {
   id: 'stroke',
-  title: { en: 'Stroke — FAST check', ru: 'Инсульт — проверка FAST' },
+  title: { en: 'Stroke', ru: 'Инсульт' },
   keywords: {
     en: ['stroke', 'face drooping', 'slurred speech', 'arm weakness', 'numb'],
     ru: ['инсульт', 'перекосило лицо', 'невнятная речь', 'слабость в руке', 'онемела'],

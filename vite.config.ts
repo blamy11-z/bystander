@@ -17,8 +17,8 @@ export default defineConfig({
         scope: '/bystander/',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#0b0b0c',
-        theme_color: '#0b0b0c',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
         categories: ['health', 'medical', 'education'],
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -28,7 +28,7 @@ export default defineConfig({
       },
       workbox: {
         // Everything, including the pose model, its WASM runtime and the recorded voice, so it all works offline.
-        globPatterns: ['**/*.{js,css,html,wasm,task,png,svg,webmanifest,webm,mp4,mp3}'],
+        globPatterns: ['**/*.{js,css,html,wasm,task,png,svg,webmanifest,webm,mp4,mp3,woff2}'],
         maximumFileSizeToCacheInBytes: 20_000_000,
         navigateFallback: '/bystander/index.html',
         cleanupOutdatedCaches: true,

@@ -10,7 +10,7 @@ const browser = await chromium.launch({
 });
 const ctx = await browser.newContext({
   viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
-  permissions: ['camera'], locale: lang === 'ru' ? 'ru-RU' : 'en-US',
+  permissions: ['camera'], locale: lang === 'ru' ? 'ru-RU' : 'en-US', colorScheme: process.argv[4] === 'dark' ? 'dark' : 'light',
   userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
 });
 if (lang !== 'en') await ctx.addInitScript((l) => localStorage.setItem('bystander.settings', JSON.stringify({ testMode: true, lang: l, country: 'PL' })), lang);

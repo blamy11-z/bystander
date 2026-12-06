@@ -25,6 +25,7 @@ export const ru: Record<Key, string> = {
   'settings.confirmText': 'Делайте это только на своём телефоне, когда готовы пользоваться Bystander по-настоящему.',
   'settings.backToTest': 'Вернуть тестовый режим',
   'emergency.what': 'Что случилось?',
+  'emergency.cprSub': 'Начните реанимацию. Я буду считать с вами.',
   'emergency.listening': 'Слушаю — скажите, что случилось, или нажмите ниже.',
   'emergency.noVoice': 'Голос здесь недоступен. Нажмите, что случилось.',
   'emergency.step': 'Шаг {n} из {total}',
@@ -118,5 +119,5 @@ export const ru: Record<Key, string> = {
   'home.videoSub': 'Ритм по записи',
   'home.installSub': 'Работает без интернета',
   'coach.beat': 'Счёт',
-  'testMode.banner': 'Тестовый режим · звонки выключены',
+  'testMode.banner': 'Тестовый режим: звонки выключены',
 };

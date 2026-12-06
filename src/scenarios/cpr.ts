@@ -5,7 +5,7 @@ import { SOURCES, type Scenario } from './types';
 // Rescue breaths; AED. Depth 5–6 cm and rate 100–120/min are the guideline's own values.
 export const cpr: Scenario = {
   id: 'cpr',
-  title: { en: 'Not breathing — CPR', ru: 'Не дышит — реанимация' },
+  title: { en: 'Not breathing', ru: 'Не дышит' },
   keywords: {
     en: ['not breathing', 'cardiac arrest', 'collapsed', 'unconscious', 'cpr', 'heart attack', 'no pulse'],
     ru: ['не дышит', 'остановка сердца', 'не отвечает', 'без сознания', 'реанимация', 'сердце', 'нет пульса'],

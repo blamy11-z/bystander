@@ -13,7 +13,7 @@ writeFileSync('public/icons/icon.svg', iconSvg({ radius: 112, scale: 1.25 }));
 const browser = await chromium.launch();
 for (const [file, size, opts] of out) {
   const page = await browser.newPage({ viewport: { width: size, height: size } });
-  await page.setContent(`<style>html,body{margin:0;background:#0b0b0c}</style>${iconSvg({ size, ...opts })}`);
+  await page.setContent(`<style>html,body{margin:0;background:#00754a}</style>${iconSvg({ size, ...opts })}`);
   await page.screenshot({ path: file, omitBackground: false });
   await page.close();
 }

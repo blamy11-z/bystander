@@ -16,7 +16,7 @@ test('the web app manifest is valid and installable', async ({ page, request }) 
   const res = await request.get(new URL(href!, page.url()).toString());
   const m = await res.json();
   expect(m.display).toBe('standalone');
-  expect(m.theme_color).toBe('#0b0b0c');
+  expect(m.theme_color).toBe('#ffffff');
   expect(m.icons.some((i: { sizes: string }) => i.sizes === '512x512')).toBe(true);
   expect(m.icons.some((i: { purpose?: string }) => i.purpose === 'maskable')).toBe(true);
   for (const i of m.icons as { src: string }[]) {

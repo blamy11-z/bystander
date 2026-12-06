@@ -24,7 +24,7 @@ export function createStage(mirror: boolean): { el: HTMLElement; video: HTMLVide
     if (canvas.width !== w || canvas.height !== hgt) { canvas.width = w; canvas.height = hgt; }
     ctx.clearRect(0, 0, w, hgt);
     if (!lm) return;
-    const color = fb === 'good' ? '#46a758' : fb === 'none' ? '#f4f4f5' : '#f5a524';
+    const color = fb === 'good' ? '#2fd58a' : fb === 'none' ? '#ffffff' : '#ffd100';
     const r = Math.max(3, w / 120);
     ctx.lineWidth = Math.max(3, w / 160);
     ctx.lineCap = 'round';

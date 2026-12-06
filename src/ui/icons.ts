@@ -30,23 +30,18 @@ export function icon(name: IconName, cls = 'icon'): SVGSVGElement {
   return svg;
 }
 
-/** The brand mark (same drawing as the app icon). */
+/** The brand mark (same drawing as the app icon): the first-aid sign, a white cross on a green plate. */
 export function brandMark(cls = 'brand-mark'): SVGSVGElement {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('viewBox', '0 0 48 48');
   svg.setAttribute('class', cls);
   svg.setAttribute('aria-hidden', 'true');
-  const heart = document.createElementNS(ns, 'path');
-  heart.setAttribute('fill', 'var(--red)');
-  heart.setAttribute('d', 'M12 21s-7.5-4.6-9.6-9.2C.9 8.2 3 4.5 6.6 4.1c2.1-.2 4 .9 5.4 2.6 1.4-1.7 3.3-2.8 5.4-2.6 3.6.4 5.7 4.1 4.2 7.7C19.5 16.4 12 21 12 21z');
-  const line = document.createElementNS(ns, 'polyline');
-  line.setAttribute('points', '1.5,11 7,11 8.4,9.4 9.8,12.6 11.6,6.6 13.4,14.4 14.8,11 22.5,11');
-  line.setAttribute('fill', 'none');
-  line.setAttribute('stroke', 'var(--bg)');
-  line.setAttribute('stroke-width', '1.4');
-  line.setAttribute('stroke-linecap', 'round');
-  line.setAttribute('stroke-linejoin', 'round');
-  svg.append(heart, line);
+  const plate = document.createElementNS(ns, 'rect');
+  for (const [k, v] of [['width', '48'], ['height', '48'], ['rx', '10'], ['fill', 'var(--green)']]) plate.setAttribute(k, v);
+  const cross = document.createElementNS(ns, 'path');
+  cross.setAttribute('fill', '#fff');
+  cross.setAttribute('d', 'M20 9.5h8v10.5h10.5v8H28v10.5h-8V28H9.5v-8H20z');
+  svg.append(plate, cross);
   return svg;
 }

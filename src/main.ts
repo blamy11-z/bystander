@@ -1,3 +1,5 @@
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource-variable/golos-text';
 import './styles.css';
 import { unlockAudioOnGesture } from './audio';
 import { getSettings } from './settings';
