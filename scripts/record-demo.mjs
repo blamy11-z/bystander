@@ -57,6 +57,7 @@ const L = {
   pr1: 'And you can learn the rhythm before you ever need it. One minute, on a pillow.',
   pr2: 'Then you see your average rate, your time in the right range, and your longest pause.',
   lang1: 'It speaks eight languages, each with its own recorded voice.',
+  dark: 'At night, it follows your phone into dark mode.',
   any1: 'It knows the ambulance number in two hundred and thirty one countries.',
   any2: 'It installs from Safari or Chrome. Everything, even the pose model, is stored on the phone, so it works in airplane mode.',
   outro: 'Bystander. Learn it today, so when it matters, you already know what to do.',
@@ -175,6 +176,11 @@ async function userSays(text) {
 const appQuiet = () => page.waitForFunction(() => !window.speechSynthesis.speaking, null, { timeout: 20000 });
 const tap = async (locator, pause = 350) => { await locator.click(); await sleep(pause); };
 const gap = (ms) => sleep(ms);
+/** Marks a close-up for the video: make-demo.py zooms the phone screen onto this element. */
+async function zoom(locator, z, ms) {
+  const b = await locator.boundingBox().catch(() => null);
+  if (b) log({ type: 'zoom', x: b.x + b.width / 2, y: b.y + b.height / 2, z, ms });
+}
 
 // ——— 0. Intro ———
 section('intro');
@@ -189,6 +195,7 @@ await gap(200);
 // ——— 1. Voice ———
 section('voice');
 await tap(page.getByRole('button', { name: /emergency/i }), 300);
+await zoom(page.getByTestId('voice-status'), 1.7, 3200);
 await narrate(L.voice1);
 await gap(200);
 await userSays(U.notBreathing);
@@ -216,6 +223,8 @@ await gap(900);
 await page.mouse.down();
 await sleep(2300);
 await page.mouse.up();
+await gap(150);
+await zoom(page.getByTestId('call-note'), 1.9, 4200);
 await hold;
 await gap(200);
 await narrate(L.call2);
@@ -230,6 +239,7 @@ await tap(page.getByRole('button', { name: /open the cpr coach/i }), 100);
 await narrate(L.coach1);
 await page.waitForFunction(() => /\d/.test(document.querySelector('[data-testid=rate]')?.textContent ?? ''), null, { timeout: 30000 });
 await gap(600);
+await zoom(page.getByTestId('rate'), 1.45, 5200);
 await narrate(L.coach2);
 await gap(1600);
 await narrate(L.coach3);
@@ -243,6 +253,7 @@ await narrate(L.sc1);
 await tap(page.getByRole('button', { name: /^burn$/i }), 1000);
 await tap(next, 300);
 await appQuiet();
+await zoom(page.getByTestId('timer'), 1.6, 4000);
 await narrate(L.sc2);
 await gap(600);
 
@@ -259,6 +270,7 @@ log({ type: 'cutStart' });
 await page.getByTestId('summary').waitFor({ timeout: 90000 });
 await gap(300);
 log({ type: 'cutEnd' });
+await zoom(page.getByTestId('summary'), 1.3, 4500);
 await narrate(L.pr2);
 await gap(1000);
 
@@ -268,15 +280,25 @@ await page.goto(base);
 await gap(300);
 const langs = narrate(L.lang1);
 const pick = page.getByTestId('lang-select');
+await zoom(page.locator('.lang-pill'), 2.2, 1800);
 for (const l of ['es', 'de', 'uk']) { await gap(900); await pick.selectOption(l); }
 await langs;
 await gap(500);
 await pick.selectOption('en');
+await gap(300);
+const night = narrate(L.dark);
+await gap(700);
+await page.emulateMedia({ colorScheme: 'dark' });
+await night;
+await gap(900);
+await page.emulateMedia({ colorScheme: 'light' });
 await page.goto(base + '#/settings');
 await gap(300);
 const num = narrate(L.any1);
 await gap(1200);
 await page.getByLabel('Country').selectOption('GB');
+await gap(200);
+await zoom(page.getByTestId('emergency-number').locator('..'), 1.4, 2600);
 await num;
 await gap(900);
 await page.getByLabel('Country').selectOption('');

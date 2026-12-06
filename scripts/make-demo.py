@@ -41,6 +41,9 @@ F_BODY = font(400, 36)
 F_SUB = font(700, 38)
 F_BRAND = font(800, 110)
 F_CHIP = font(700, 28)
+# Big numbers in Golos (the app's Cyrillic face): its zero has no slash, which reads better at 200 px.
+F_STAT = ImageFont.truetype(str(ROOT / 'node_modules' / '@fontsource-variable' / 'golos-text' / 'files' / 'golos-text-latin-wght-normal.woff2'), 200)
+F_STAT.set_variation_by_axes([800])
 
 SECTIONS = {
     'intro': None,
@@ -52,6 +55,13 @@ SECTIONS = {
     'anywhere': ('Anywhere', 'Eight languages. Works offline.', 'Ambulance numbers for 231 countries. No account, no tracking, nothing uploaded.'),
     'outro': None,
 }
+
+# The intro opens on the problem, one number per narration line (sources: README).
+STATS = {
+    'stat1': ('350,000', 'cardiac arrests a year outside hospital in the US.', 'American Heart Association, 2025'),
+    'stat2': ('41 %', 'of them get CPR before the ambulance arrives.', 'American Heart Association, 2025'),
+}
+SECTIONS.update({k: None for k in STATS})
 
 # ——— timeline ———
 tl = json.loads((DEMO / 'timeline.json').read_text())
@@ -104,8 +114,25 @@ def rounded_mask(w, h, r):
 
 SCREEN_MASK = rounded_mask(SW, SH, 48)
 base = Image.new('RGB', (W, H), BG)
-d = ImageDraw.Draw(base)
-d.rounded_rectangle((PX - 14, PY - 14, PX + SW + 13, PY + SH + 13), 62, fill=(0, 0, 0))
+# The phone is drawn per frame (phone_layer), so the camera can push in on it.
+BZ = 14
+PW, PH = SW + 2 * BZ, SH + 2 * BZ
+PCX = PX + SW / 2
+TOP0 = PY - BZ
+MASKS = {}
+
+
+def phone_layer(scr, z):
+    w, h = round(PW * z), round(PH * z)
+    sw, sh = round(SW * z), round(SH * z)
+    if (sw, sh) not in MASKS:
+        if len(MASKS) > 64:
+            MASKS.clear()
+        MASKS[(sw, sh)] = rounded_mask(sw, sh, round(48 * z))
+    layer = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(layer).rounded_rectangle((0, 0, w - 1, h - 1), round(62 * z), fill=(0, 0, 0, 255))
+    layer.paste(scr.resize((sw, sh), Image.LANCZOS), (round(BZ * z), round(BZ * z)), MASKS[(sw, sh)])
+    return layer
 
 
 def brand_mark(size):
@@ -150,10 +177,20 @@ def panel(section):
         sub = 'First aid that talks you through it.' if section == 'intro' else 'Learn it today. Use it when it matters.'
         dd.text((TX + 4, 550), sub, font=F_BODY, fill=MUTED)
         if section == 'outro':
-            y = 640
+            dd.text((TX + 4, 610), 'blamy11-z.github.io/bystander', font=F_SUB, fill=GREEN)
+            y = 690
             for line in ('Free, works offline, open source.', 'Eight languages. Guidance from ERC and IFRC 2025.', 'Not a replacement for emergency services.'):
                 dd.text((TX + 4, y), line, font=F_LABEL, fill=MUTED)
                 y += 44
+        return img
+    if section in STATS:
+        big, line, src = STATS[section]
+        dd.text((TX - 6, 270), big, font=F_STAT, fill=RED)
+        y = 470
+        for l in wrap(dd, line, F_TITLE, TW):
+            dd.text((TX - 3, y), l, font=F_TITLE, fill=TEXT)
+            y += 92
+        dd.text((TX, y + 24), src, font=F_LABEL, fill=MUTED)
         return img
     label, title, body = spec
     y = 250
@@ -172,6 +209,28 @@ def panel(section):
 PANELS = {k: panel(k) for k in SECTIONS}
 sections = [(to_out(e['t']), e['id']) for e in events if e['type'] == 'section']
 sections[0] = (0.0, sections[0][1])
+# Split the intro: a number under each of the first two lines, then the name.
+_intro = [to_out(e['t']) for e in events if e['type'] == 'narr'][:3]
+sections[1:1] = [(_intro[0] + 0.15, 'stat1'), (_intro[1] - 0.1, 'stat2'), (_intro[2] - 0.1, 'intro')]
+sections[0] = (0.0, 'stat1')
+sections.sort(key=lambda x: x[0])
+
+# ——— close-ups ———
+ZOOMS = [(to_out(e['t']), e['ms'] / 1000, e['z'], e['x'], e['y']) for e in events if e['type'] == 'zoom' and to_out(e['t']) is not None]
+
+
+def ease(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def zoom_at(s):
+    """(scale, focus x, focus y in css px) of the screen close-up at output time s."""
+    for a, dur, z, x, y in ZOOMS:
+        if a <= s < a + dur:
+            k = min(ease((s - a) / 0.5), ease((a + dur - s) / 0.5))
+            return 1 + (min(z, 1.6) - 1) * k, x, y
+    return 1.0, 195, 422
 
 
 def section_at(s):
@@ -256,7 +315,7 @@ def screen_at(t_abs):
     i = max(0, int(np.searchsorted(frame_t, t_abs, side='right')) - 1)
     if i not in cache:
         cache.clear()
-        im = Image.open(frames[i]['file']).convert('RGB').resize((SW, SH), Image.LANCZOS)
+        im = Image.open(frames[i]['file']).convert('RGB')
         cache[i] = im
     return cache[i]
 
@@ -265,7 +324,7 @@ STATIC = {}
 
 
 def static(section):
-    """Background, phone bezel and the section's panel, composed once."""
+    """Background and the section's panel, composed once."""
     if section not in STATIC:
         im = base.convert('RGBA')
         im.alpha_composite(PANELS[section])
@@ -288,7 +347,13 @@ def draw_frame(k):
             a = screen_at(to_src(c - 0.04))
             b = screen_at(to_src(c + 0.01))
             scr = Image.blend(a, b, (s - (c - 0.125)) / 0.25)
-    img.paste(scr, (PX, PY), SCREEN_MASK)
+    z, fx, fy = zoom_at(s)
+    # Push in: the phone grows and slides so the focus sits near the middle of the frame,
+    # never leaving a gap above or below it, and never reaching the text on the right.
+    left = PCX - (z - 1) * 60 - PW * z / 2
+    top = min(TOP0, max(TOP0 + PH - PH * z, H / 2 - (BZ + fy * 2 * SCALE) * z))
+    paste_layer(img, phone_layer(scr, z), left, top)
+    to_frame = lambda x, y: (left + (BZ + x * 2 * SCALE) * z, top + (BZ + y * 2 * SCALE) * z)
     for a, b, x, y in touches:
         if a <= s <= b + 0.3:
             fade = 1 if s <= b else 1 - (s - b) / 0.3
@@ -296,7 +361,8 @@ def draw_frame(k):
             size = int(2 * r + 8)
             layer = Image.new('RGBA', (size, size), (0, 0, 0, 0))
             ImageDraw.Draw(layer).ellipse((4, 4, size - 4, size - 4), fill=(0, 0, 0, int(45 * fade)), outline=(0, 0, 0, int(170 * fade)), width=3)
-            paste_layer(img, layer, PX + x * 2 * SCALE - size / 2, PY + y * 2 * SCALE - size / 2)
+            tx, ty = to_frame(x, y)
+            paste_layer(img, layer, tx - size / 2, ty - size / 2)
     for c in CUT_AT:  # "60 seconds later" chip
         if c is not None and c <= s < c + 1.8:
             al2 = min(1, (s - c) / 0.2, (c + 1.8 - s) / 0.3)
@@ -306,7 +372,7 @@ def draw_frame(k):
             ld = ImageDraw.Draw(layer)
             ld.rounded_rectangle((2, 2, tw + 46, 56), 27, fill=(0, 0, 0, int(235 * al2)))
             ld.text((24, 10), label, font=F_CHIP, fill=(243, 243, 243, int(255 * al2)))
-            paste_layer(img, layer, PX + SW / 2 - (tw + 48) / 2, PY + SH - 172)
+            paste_layer(img, layer, left + PW * z / 2 - (tw + 48) / 2, top + (BZ + SH - 143) * z - 29)
     ov = ImageDraw.Draw(img)
     for a, b, text, colour in subs:
         if a <= s < b:
@@ -389,6 +455,45 @@ def make_tick(accent):
     return (body * env + tap * 0.35).astype(np.float32)
 
 
+def music_bed():
+    """A quiet, warm bed: slow chords and a soft pluck, 92 bpm. Silent while the metronome
+    matters (coach and practice), so the only rhythm there is 110/min."""
+    t = np.arange(N) / SR
+    out = np.zeros(N, np.float32)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    beat = 60 / 92
+    bar = beat * 4
+    chords = [[48, 55, 64, 67], [45, 52, 60, 64], [41, 48, 57, 64], [43, 50, 59, 62]]  # C Am F G
+    for i in range(int(len(t) / SR / bar) + 1):
+        ch = chords[i % 4]
+        s0 = i * bar
+        a, b = int(s0 * SR), min(N, int((s0 + bar + 1.2) * SR))
+        if a >= N:
+            break
+        tt = t[a:b] - s0
+        env = np.minimum(1, tt / 0.8) * np.exp(-np.maximum(0, tt - bar) / 0.5)
+        for m in ch:
+            out[a:b] += 0.03 * env * (np.sin(2 * np.pi * hz(m) * tt) + 0.25 * np.sin(2 * np.pi * hz(m) * 2.002 * tt))
+        for k in range(4):
+            m = ch[[1, 2, 3, 2][k]] + 12
+            a0 = s0 + k * beat
+            pa, pb = int(a0 * SR), min(N, int((a0 + 0.9) * SR))
+            if pa >= N:
+                break
+            ta = t[pa:pb] - a0
+            out[pa:pb] += 0.035 * np.exp(-ta / 0.3) * np.sin(2 * np.pi * hz(m) * ta)
+    gain = np.ones(N, np.float32)
+    quiet = [(s, nxt) for (s, sid), (nxt, _) in zip(sections, sections[1:] + [(DURATION, None)]) if sid in ('coach', 'practice')]
+    for s, e in quiet:
+        gain[int(s * SR):int(e * SR)] = 0
+    gain = smooth(gain, int(1.2 * SR))
+    fo = int(2.5 * SR)
+    end = int(DURATION * SR)
+    gain[end - fo:end] *= np.linspace(1, 0, fo)
+    gain[end:] = 0
+    return out * gain
+
+
 ticks = {False: make_tick(False), True: make_tick(True)}
 for e in events:
     if e['type'] != 'tick':
@@ -407,7 +512,9 @@ def smooth(x, win):
 win = int(0.25 * SR)
 env = smooth(np.abs(narr), win)
 duck = smooth(np.where(env > 0.005, 0.35, 1.0), win)
-mix = narr + other * duck
+app_env = smooth(np.abs(other), win)
+music_duck = smooth(np.where((env > 0.005) | (app_env > 0.01), 0.4, 1.0), int(0.5 * SR))
+mix = narr + other * duck + music_bed() * music_duck * 0.45
 mix = mix[: int(DURATION * SR)]
 mix /= max(1e-6, np.abs(mix).max()) / 0.89
 wav = DEMO / 'mix.wav'
